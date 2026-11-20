@@ -1,14 +1,10 @@
-import { Reveal, Button, ArrowIcon, GithubIcon } from "./ui";
+import { Button, ArrowIcon, GithubIcon } from "./ui";
 import { PROFILE } from "../data";
 
 export default function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="container">
-        <Reveal>
-          <p className="sh__label mono" style={{ justifyContent: "center", marginBottom: "1rem" }}>
-            05 — Contact
-          </p>
           <h2 className="contact__title">
             Let's build something <em>useful.</em>
           </h2>
@@ -33,7 +29,6 @@ export default function Contact() {
               {PROFILE.phone}
             </Button>
           </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -13,7 +13,6 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="container">
         <SectionHeader
-          label="04 — Skills"
           title={
             <>
               Tools I <em>reach for.</em>
@@ -28,10 +27,7 @@ export default function Skills() {
               style={{ gridColumn: `span ${g.span || 2}` }}
               delay={i * 60}
             >
-              <div className="skill__head">
-                <span className="skill__group">{g.group}</span>
-                <span className="skill__idx">{String(i + 1).padStart(2, "0")}</span>
-              </div>
+              <h3 className="skill__group">{g.group}</h3>
               <div className="tags">
                 {g.items.map((it) => (
                   <Tag key={it}>{it}</Tag>
@@ -42,14 +38,14 @@ export default function Skills() {
         </div>
 
         {CERTIFICATIONS.map((c) => (
-          <Reveal className="cert" key={c.title}>
+          <div className="cert" key={c.title}>
             <div className="cert__icon"><AwardIcon /></div>
             <div>
               <div className="cert__title">{c.title}</div>
               <div className="cert__issuer">Certification · {c.issuer}</div>
             </div>
             <span className="cert__year">{c.year}</span>
-          </Reveal>
+          </div>
         ))}
       </div>
     </section>

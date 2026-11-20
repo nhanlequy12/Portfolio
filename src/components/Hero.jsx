@@ -1,33 +1,27 @@
 import { Button, ArrowIcon, GithubIcon } from "./ui";
-import { PROFILE, STATS, TICKER } from "../data";
+import { PROFILE } from "../data";
 import avatar from "../assets/avatar.jpg";
 
 const BADGE_TEXT = "OPEN TO WORK · AI ENGINEER · HCMC · ";
 
 export default function Hero() {
   const delay = (ms) => ({ animationDelay: `${ms}ms` });
-  const tickerItems = [...TICKER, ...TICKER];
 
   return (
     <section id="hero" className="hero">
       <div className="container hero__grid">
         <div className="hero__text">
-          <p className="hero__eyebrow mono fade-up" style={delay(100)}>
-            <span className="hero__dot" />
-            Available for AI / ML roles · {PROFILE.location}
-          </p>
-
-          <h1 className="hero__title fade-up" style={delay(250)}>
+          <h1 className="hero__title rise" style={delay(120)}>
             Hi, I'm <em>{PROFILE.shortName}.</em>
             <br />
             I build AI that ships.
           </h1>
 
-          <p className="hero__lead fade-up" style={delay(400)}>
+          <p className="hero__lead rise" style={delay(240)}>
             {PROFILE.tagline}
           </p>
 
-          <div className="hero__cta fade-up" style={delay(550)}>
+          <div className="hero__cta rise" style={delay(360)}>
             <Button href="#projects" variant="primary">
               See my work <ArrowIcon />
             </Button>
@@ -38,24 +32,12 @@ export default function Hero() {
               <GithubIcon /> GitHub
             </a>
           </div>
-
-          <ul className="hero__stats fade-up" style={delay(700)}>
-            {STATS.map((s) => (
-              <li key={s.label}>
-                <div className="stat__value">
-                  {s.value}
-                  {s.unit && <small>{s.unit}</small>}
-                </div>
-                <div className="stat__label">{s.label}</div>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="hero__visual" aria-hidden="true">
           <div className="portrait__frame" />
           <div className="portrait">
-            <img src={avatar} alt="" />
+            <img src={avatar} alt="" width="1280" height="853" fetchPriority="high" decoding="async" />
           </div>
 
           <div className="badge">
@@ -73,16 +55,6 @@ export default function Hero() {
           <span className="sticker sticker--1">Diffusion models</span>
           <span className="sticker sticker--2">RAG · LLM agents</span>
           <span className="sticker sticker--3">MLOps</span>
-        </div>
-      </div>
-
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker__track">
-          {tickerItems.map((item, i) => (
-            <span key={i} className="ticker__item">
-              {item} <i>✦</i>
-            </span>
-          ))}
         </div>
       </div>
     </section>

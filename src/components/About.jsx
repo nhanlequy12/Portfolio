@@ -1,4 +1,4 @@
-import { Reveal, SectionHeader } from "./ui";
+import { SectionHeader } from "./ui";
 import { PROFILE, EDUCATION } from "../data";
 import avatar from "../assets/avatar.jpg";
 
@@ -22,9 +22,9 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container about__grid">
-        <Reveal className="about__card">
+        <div className="about__card">
           <div className="about__card-head">
-            <span className="about__avatar"><img src={avatar} alt={PROFILE.name} /></span>
+            <span className="about__avatar"><img src={avatar} alt={PROFILE.name} width="1280" height="853" loading="lazy" decoding="async" /></span>
             <div>
               <div className="about__name">{PROFILE.name}</div>
               <div className="about__role">{PROFILE.role}</div>
@@ -46,20 +46,19 @@ export default function About() {
               </div>
             ))}
           </div>
-        </Reveal>
+        </div>
 
         <div>
           <SectionHeader
-            label="01 — About"
             title={
               <>
                 Research in, <em>product</em> out.
               </>
             }
           />
-          <Reveal className="about__body" delay={100}>
+          <div className="about__body">
             <p>
-              I'm a final-year Computer Science student at <strong>UIT — VNUHCM</strong> who likes the part of AI
+              I'm a final-year Computer Science student at <strong>UIT (VNUHCM)</strong> who likes the part of AI
               engineering where a paper stops being a paper. I focus on deep learning model design and robust
               data processing to drive practical business solutions.
             </p>
@@ -87,7 +86,7 @@ export default function About() {
               <li>Exploring diffusion models and segmentation for generative pipelines.</li>
               <li>Open to AI / ML engineering roles and research collaborations.</li>
             </ul>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

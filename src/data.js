@@ -13,20 +13,15 @@ export const PROFILE = {
   facebook: "https://www.facebook.com/nhan.lequy.12/",
   objective:
     "Focused on leveraging deep learning model design and robust data processing to drive practical business solutions. Dedicated to transforming academic research into scalable product features, deploying state-of-the-art AI to maximize system efficiency and user experience.",
-  tagline: "I turn research papers into products — diffusion models, RAG pipelines, LLM agents and the MLOps that keeps them running.",
+  tagline: "I turn research papers into products: diffusion models, RAG pipelines, LLM agents and the MLOps that keeps them running.",
 };
 
-export const STATS = [
-  { value: "3.2", unit: "/ 4.0", label: "GPA · Computer Science" },
-  { value: "820", unit: "", label: "TOEIC score" },
-  { value: "4", unit: "", label: "AI projects shipped" },
-];
 
 export const EDUCATION = {
-  school: "University of Information Technology — VNUHCM",
+  school: "University of Information Technology, VNUHCM",
   degree: "Bachelor of Computer Science",
   major: "Computer Science",
-  period: "08/2022 — Present",
+  period: "08/2022 – Present",
   gpa: "3.2 / 4.0",
   toeic: "820",
 };
@@ -35,7 +30,7 @@ export const EXPERIENCE = [
   {
     company: "Bosch Global Software Technologies",
     role: "Software Engineering Intern",
-    period: "08/2025 — 02/2026",
+    period: "08/2025 – 02/2026",
     location: "Ho Chi Minh City",
     bullets: [
       "Navigated Linux-based environments using Vim and CLI tools, adhering to standard Git workflows for code integration and peer reviews.",
@@ -52,7 +47,7 @@ export const PROJECTS = [
     featured: true,
     title: "Internal AI Executive Assistant on Microsoft Teams",
     kind: "Internal company project",
-    period: "10/2026 — Present",
+    period: "10/2026 – Present",
     summary:
       "An AI agent living inside Microsoft Teams that acts as an executive assistant for a leadership team: one natural-language message sends Outlook emails, assigns tasks, schedules meetings, posts Teams messages and drafts plans from SharePoint documents.",
     pipeline: ["Teams", "Azure Bot Service", "MCP server", "Claude Code session"],
@@ -71,7 +66,7 @@ export const PROJECTS = [
     id: "tryon",
     title: "Automated Virtual Try-On with Diffusion Models",
     kind: "Course project",
-    period: "05/2026 — 06/2026",
+    period: "05/2026 – 06/2026",
     summary:
       "A generative AI web platform that lets users visualize themselves wearing custom outfits. Refactored an academic research framework (StableVITON + Latent Diffusion) into a fully automated, end-to-end pipeline.",
     metrics: [
@@ -92,7 +87,7 @@ export const PROJECTS = [
     id: "rag-quiz",
     title: "AI-Driven RAG & Automated Quiz Generation Platform",
     kind: "Personal project",
-    period: "04/2026 — 06/2026",
+    period: "04/2026 – 06/2026",
     summary:
       "Chat with unstructured PDF documents through an end-to-end Retrieval-Augmented Generation pipeline, then turn them into context-aware quizzes automatically.",
     bullets: [
@@ -108,7 +103,7 @@ export const PROJECTS = [
     id: "anomaly",
     title: "Network Anomaly Detection (MLOps)",
     kind: "Course project",
-    period: "03/2026 — 04/2026",
+    period: "03/2026 – 04/2026",
     summary:
       "An end-to-end machine learning pipeline that detects network anomalies on the CICIDS2017 benchmark, with the full model lifecycle tracked and deployed.",
     bullets: [
@@ -139,9 +134,4 @@ export const SKILLS = [
 
 export const CERTIFICATIONS = [
   { title: "Applications of AI for Anomaly Detection", issuer: "NVIDIA", year: "2025" },
-];
-
-export const TICKER = [
-  "Diffusion Models", "RAG", "LLM Agents", "MCP", "PyTorch", "LangGraph", "FastAPI", "Docker",
-  "MLflow", "Azure Bot Service", "Pinecone", "Claude Code", "Prompt Engineering", "Scikit-learn",
 ];

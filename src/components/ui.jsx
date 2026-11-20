@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
-/* Reveal children once they scroll into view. */
+/*
+ * Fades content in as it scrolls into view. Anything already on screen when the
+ * page mounts is shown at once, so the first viewport never starts blank.
+ */
 export function Reveal({ children, className = "", delay = 0, as: Tag = "div", style }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -8,6 +11,10 @@ export function Reveal({ children, className = "", delay = 0, as: Tag = "div", s
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (!("IntersectionObserver" in window) || el.getBoundingClientRect().top < window.innerHeight) {
+      setVisible(true);
+      return;
+    }
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -32,13 +39,12 @@ export function Reveal({ children, className = "", delay = 0, as: Tag = "div", s
   );
 }
 
-export function SectionHeader({ label, title, sub, center = false }) {
+export function SectionHeader({ title, sub }) {
   return (
-    <Reveal className={`sh ${center ? "sh--center" : ""}`}>
-      <span className="sh__label mono">{label}</span>
+    <div className="sh">
       <h2 className="sh__title">{title}</h2>
       {sub && <p className="sh__sub">{sub}</p>}
-    </Reveal>
+    </div>
   );
 }
 
@@ -61,10 +67,33 @@ export function Button({ href, variant = "primary", children, className = "", ..
   );
 }
 
+const stroke = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+};
+
 export const ArrowIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg {...stroke}>
     <path d="M7 17 17 7" />
     <path d="M8 7h9v9" />
+  </svg>
+);
+
+export const ArrowUpIcon = () => (
+  <svg {...stroke}>
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+);
+
+export const ChevronIcon = ({ className }) => (
+  <svg {...stroke} className={className}>
+    <path d="m9 6 6 6-6 6" />
   </svg>
 );
 

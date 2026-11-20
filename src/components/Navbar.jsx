@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
   { id: "about", label: "About" },
@@ -9,60 +9,89 @@ const LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("hero");
   const [open, setOpen] = useState(false);
+  const progressRef = useRef(null);
 
+  // Scroll progress and the scrolled flag: one rAF per frame, progress written straight to the DOM.
   useEffect(() => {
-    const ids = ["hero", ...LINKS.map((l) => l.id), "contact"];
-    const onScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const y = window.scrollY;
-      setScrolled(y > 24);
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
-
-      let current = "hero";
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 160) current = id;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       }
-      if (window.innerHeight + Math.round(y) >= document.body.offsetHeight - 40) current = "contact";
-      setActive(current);
+      setScrolled(y > 24);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
+  // Active section: observed, not measured on every scroll event.
+  useEffect(() => {
+    const ids = ["hero", ...LINKS.map((l) => l.id), "contact"];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => obs.observe(s));
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
+
   return (
-    <nav className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
-      <div className="nav__progress" style={{ width: `${progress}%` }} />
+    <nav className={`nav ${scrolled || open ? "nav--scrolled" : ""}`} aria-label="Primary">
+      <div className="nav__progress" ref={progressRef} />
       <div className="container nav__inner">
-        <a href="#hero" className="nav__logo" aria-label="Back to top" onClick={() => setOpen(false)}>
+        <a href="#hero" className="nav__logo" aria-label="Le Quy Nhan, back to top" onClick={close}>
           nhan<i>.</i>
         </a>
 
         <button
           className={`nav__burger ${open ? "nav__burger--open" : ""}`}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="primary-menu"
           onClick={() => setOpen((o) => !o)}
         >
           <span /><span /><span />
         </button>
 
-        <div className={`nav__links ${open ? "nav__links--open" : ""}`}>
+        <div id="primary-menu" className={`nav__links ${open ? "nav__links--open" : ""}`}>
           {LINKS.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               className={`nav__link ${active === id ? "nav__link--active" : ""}`}
-              onClick={() => setOpen(false)}
+              aria-current={active === id ? "true" : undefined}
+              onClick={close}
             >
               {label}
             </a>
           ))}
-          <a href="#contact" className="btn btn--ink nav__cta" onClick={() => setOpen(false)}>
+          <a href="#contact" className="btn btn--ink nav__cta" onClick={close}>
             Get in touch
           </a>
         </div>
