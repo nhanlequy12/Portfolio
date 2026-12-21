@@ -29,8 +29,8 @@ export default function Skills() {
             >
               <h3 className="skill__group">{g.group}</h3>
               <div className="tags">
-                {g.items.map((it) => (
-                  <Tag key={it}>{it}</Tag>
+                {g.items.map((it, j) => (
+                  <Tag key={it} style={{ "--i": j }}>{it}</Tag>
                 ))}
               </div>
             </Reveal>

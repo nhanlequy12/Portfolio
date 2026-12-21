@@ -523,6 +523,14 @@ h1, h2, h3 {
 .cert__year { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .cert { grid-template-columns: auto 1fr; } .cert__year { grid-column: 2; } }
 
+/* staggered entrances inside revealed blocks: skill tags pop in one by one, job bullets slide in, the award icon swings */
+.skill .tag { opacity: 0; translate: 0 8px; transition: opacity 280ms var(--ease), translate 420ms var(--ease-spring); transition-delay: calc(var(--d, 0ms) + 220ms + var(--i, 0) * 45ms); }
+.skill.in .tag { opacity: 1; translate: 0 0; }
+.xp .xp__bullets li { opacity: 0; translate: 14px 0; transition: opacity 300ms var(--ease), translate 480ms var(--ease-out-expo); transition-delay: calc(220ms + var(--i, 0) * 90ms); }
+.xp.in .xp__bullets li { opacity: 1; translate: 0 0; }
+.cert.in .cert__icon svg { animation: award-swing 900ms var(--ease-spring) 250ms both; }
+@keyframes award-swing { 0% { rotate: -35deg; scale: 0.5; } 60% { rotate: 12deg; scale: 1.1; } 100% { rotate: 0deg; scale: 1; } }
+
 /* ───────────────────────────── contact ───────────────────────────── */
 .contact { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); text-align: center; }
 .contact__title { font-size: clamp(2.4rem, 6vw, 4.6rem); margin-bottom: 1.1rem; }
@@ -660,6 +668,22 @@ h1, h2, h3 {
   .footer__top:hover { color: var(--accent-text); }
 }
 
+/* ───────────────────────────── bead goat (Goat.jsx) ───────────────────────────── */
+/* Lives on the page itself (absolute, page coordinates) so it scrolls with the line of text it stands on; JS moves the
+   root, the inner span squashes on landing, the canvas flips to face the way it is going. */
+.goat { position: absolute; left: 0; top: 0; z-index: 39; pointer-events: none; will-change: transform; }
+.goat__hop { position: relative; display: block; transform-origin: 50% 100%; }
+.goat__body { display: block; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 10px; }
+.goat__body canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.goat[data-dir="left"] .goat__body canvas { transform: scaleX(-1); }
+.goat__baa {
+  position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50% 0; pointer-events: none; white-space: nowrap;
+  padding: 0.15rem 0.5rem; border-radius: 8px; border: 2px solid #4e3026; box-shadow: 0 2px 0 #4e3026;
+  background: var(--card); color: var(--fg-strong); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+  opacity: 0; transform: translateY(4px) scale(0.9); transition: opacity 160ms var(--ease), transform 240ms var(--ease-spring);
+}
+.goat__baa.is-on { opacity: 1; transform: none; }
+
 /* ───────────────────────────── reduced motion ───────────────────────────── */
 /* Keep state changes (colour, focus, menu) but drop travel, blur and the looping decoration. */
 @media (prefers-reduced-motion: reduce) {
@@ -682,6 +706,9 @@ h1, h2, h3 {
   .buddy__spark { display: none; }
   .buddy__bubble, .buddy__restore { transition: opacity 150ms linear, visibility 0s; transform: none !important; }
   .badge svg { animation: none; }
+  .skill .tag, .xp .xp__bullets li { opacity: 1 !important; translate: none !important; transition: none !important; }
+  .cert__icon svg { animation: none !important; }
+  .goat__baa { transition: opacity 150ms linear; transform: none; }
   .hero__title em::after { animation: none; transform: scaleX(1); }
   .btn, .pcard { translate: none !important; }
   .btn:active { scale: 1; }

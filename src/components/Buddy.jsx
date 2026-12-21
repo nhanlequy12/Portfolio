@@ -112,10 +112,19 @@ export default function Buddy() {
       clearTimeout(settle);
       settle = setTimeout(() => update(false), 380);
     };
+    // the goat (Goat.jsx) reached the corner: introduce it, after the section line that the scroll settle may say
+    let goatTimer = 0;
+    const onGoat = () => {
+      clearTimeout(goatTimer);
+      goatTimer = setTimeout(() => say("Meet my goat! I was born in the Year of the Goat."), 700);
+    };
+    window.addEventListener("goat:arrive", onGoat);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     update(false);
     return () => {
+      window.removeEventListener("goat:arrive", onGoat);
+      clearTimeout(goatTimer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);

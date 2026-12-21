@@ -166,13 +166,17 @@ export function buildGrid(frame) {
     }
   }
 
-  // outer silhouette in dark brown
-  return out.map((c, i) => {
+  return outline(out, W, H);
+}
+
+/* Rings the outer silhouette of a w×h color grid in the dark-brown outline (shared with the goat sprite). */
+export function outline(grid, w, h) {
+  return grid.map((c, i) => {
     if (c) return c;
-    const x = i % W, y = (i - x) / W;
+    const x = i % w, y = (i - x) / w;
     const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
       const nx = x + dx, ny = y + dy;
-      return nx >= 0 && ny >= 0 && nx < W && ny < H && out[ny * W + nx] && out[ny * W + nx] !== OUTLINE;
+      return nx >= 0 && ny >= 0 && nx < w && ny < h && grid[ny * w + nx] && grid[ny * w + nx] !== OUTLINE;
     });
     return near ? OUTLINE : null;
   });

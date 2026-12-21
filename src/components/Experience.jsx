@@ -44,8 +44,8 @@ export default function Experience() {
               <h3 className="xp__company">{job.company}</h3>
               <p className="xp__role">{job.role}</p>
               <ul className="xp__bullets">
-                {job.bullets.map((b) => (
-                  <li key={b}>{b}</li>
+                {job.bullets.map((b, i) => (
+                  <li key={b} style={{ "--i": i }}>{b}</li>
                 ))}
               </ul>
               <div className="tags">
