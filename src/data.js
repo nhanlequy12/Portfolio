@@ -21,12 +21,31 @@ export const EDUCATION = {
   school: "University of Information Technology, VNUHCM",
   degree: "Bachelor of Computer Science",
   major: "Computer Science",
-  period: "08/2022 – Present",
+  period: "08/2022 – 11/2026",
+  status: "Graduated",
   gpa: "3.2 / 4.0",
   toeic: "820",
 };
 
+// milestones for the timeline at the top of Experience, in the order shown; `current` marks the ongoing one
+export const JOURNEY = [
+  { date: "2022", title: "UIT · VNUHCM", text: "Started B.Sc. Computer Science" },
+  { date: "2025", title: "NVIDIA Certificate", text: "Applications of AI for Anomaly Detection" },
+  { date: "08/2025 – 02/2026", title: "Bosch Global Software", text: "Software Engineering Intern · AOSP / VHAL" },
+  { date: "26/11/2026", title: "Graduated", text: "B.Sc. Computer Science, UIT · VNUHCM" },
+  { date: "26/10/2026 – now", title: "LetranLaw", text: "AI Engineer Intern", current: true },
+];
+
 export const EXPERIENCE = [
+  {
+    company: "LetranLaw",
+    role: "AI Engineer Intern",
+    period: "10/2026 – Present",
+    bullets: [
+      "Building an internal AI executive assistant on Microsoft Teams that turns one message into emails, tasks, meetings and plans (see Projects).",
+    ],
+    tags: ["LLM Agents", "MCP", "Azure Bot Service", "Microsoft 365"],
+  },
   {
     company: "Bosch Global Software Technologies",
     role: "Software Engineering Intern",

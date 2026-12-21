@@ -8,8 +8,8 @@ import { buildGrid, renderGrid, FRAMES, W, HEART, HEART_W } from "./beadSprite";
  */
 const SECTION_LINES = {
   hero: "Hi, I'm Nhân! Scroll down to see what I've built.",
-  about: "Hi! I'm Nhân, a final-year CS student at UIT.",
-  experience: "At Bosch I worked on AOSP and a custom VHAL service.",
+  about: "I studied CS at UIT and now build AI at LetranLaw.",
+  experience: "From UIT to Bosch to LetranLaw: that's my journey so far.",
   projects: "Tap “View details” on a card to see how it was built.",
   skills: "These are the tools I reach for every day.",
   contact: "Click my email to copy it. I'd love to hear from you!",

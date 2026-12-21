@@ -60,8 +60,8 @@ export default function About() {
           />
           <div className="about__body">
             <p>
-              I'm a final-year Computer Science student at <strong>UIT (VNUHCM)</strong> who likes the part of AI
-              engineering where a paper stops being a paper. I focus on deep learning model design and robust
+              I'm a Computer Science graduate of <strong>UIT (VNUHCM)</strong>, now an AI Engineer Intern at
+              <strong>LetranLaw</strong>, and I like the part of AI engineering where a paper stops being a paper. I focus on deep learning model design and robust
               data processing to drive practical business solutions.
             </p>
             <p>
@@ -75,7 +75,7 @@ export default function About() {
               <div className="edu__icon"><GradIcon /></div>
               <div>
                 <div className="edu__school">{EDUCATION.school}</div>
-                <div className="edu__degree">{EDUCATION.degree} · {EDUCATION.period}</div>
+                <div className="edu__degree">{EDUCATION.degree} · {EDUCATION.period} · {EDUCATION.status}</div>
                 <div className="edu__meta">
                   <span>GPA {EDUCATION.gpa}</span>
                   <span>TOEIC {EDUCATION.toeic}</span>

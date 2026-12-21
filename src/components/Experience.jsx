@@ -1,5 +1,26 @@
 import { Reveal, SectionHeader, Tag } from "./ui";
-import { EXPERIENCE } from "../data";
+import { EXPERIENCE, JOURNEY } from "../data";
+
+// milestones on one line (a vertical list on phones); dots pop and the line draws in step order
+function Journey() {
+  return (
+    <Reveal as="ol" className="journey">
+      {JOURNEY.map((step, i) => (
+        <li
+          key={step.title}
+          className={`journey__step${step.current ? " is-now" : ""}`}
+          style={{ "--i": i }}
+          aria-current={step.current ? "step" : undefined}
+        >
+          <span className="journey__date">{step.date}</span>
+          <span className="journey__dot" aria-hidden="true" />
+          <strong className="journey__title">{step.title}</strong>
+          <span className="journey__text">{step.text}</span>
+        </li>
+      ))}
+    </Reveal>
+  );
+}
 
 export default function Experience() {
   return (
@@ -12,11 +33,12 @@ export default function Experience() {
             </>
           }
         />
+        <Journey />
         {EXPERIENCE.map((job) => (
           <Reveal as="article" className="xp" key={job.company}>
             <div className="xp__period">
               {job.period}
-              <small>{job.location}</small>
+              {job.location && <small>{job.location}</small>}
             </div>
             <div>
               <h3 className="xp__company">{job.company}</h3>
