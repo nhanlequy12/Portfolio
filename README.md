@@ -76,6 +76,23 @@ A small bead-art ("hạt cườm", like perler beads) version of me lives in the
   - **×** tucks it away, remembered in `localStorage`, and a small heart tab brings it back.
 - **Light:** frames are rendered once at 2 CSS px per bead (sharp on high-DPI screens), the idle loop is a few `setTimeout` steps, and with `prefers-reduced-motion` it stays still.
 
+## 🐐 Bead goat
+
+I was born in the Year of the Goat, so a bead goat (same beads, same outline as the buddy) runs around on the page's text.
+
+<p align="center">
+  <img src="docs/bead-goat.png" width="760" alt="Bead-art goat in four poses: standing, running, jumping and grazing" />
+  <br/>
+  <sub>Standing · running · jumping · grazing</sub>
+</p>
+
+- **Stands on the text:** it finds the first line of headings, paragraphs, tags and buttons that are on screen and puts its hooves right on top of the letters.
+- **Moves by itself:** trots along a line, leaps in an arc to a nearby one, lands with a little squash, and stops to graze now and then.
+- **Follows the scroll:** it scrolls along with the line it stands on. Once that line drifts out of the middle band of the screen (above 20% or below 80% of the height), it jumps back towards the middle, scrolling down or up.
+- **Drag it:** pick it up with the mouse or a finger and drop it anywhere. It falls onto the line underneath, or leaps to the nearest one, and grazes there for a while.
+- **End of the page:** it hops onto the footer next to the buddy, who introduces it. Click it for a "Baa!".
+- **Light:** the frames are drawn in code (`goatSprite.js`) and rendered once at 3 CSS px per bead (2 on phones). It sits in page coordinates, so standing still costs nothing while you scroll; one `requestAnimationFrame` loop runs only while it walks, jumps or falls. With `prefers-reduced-motion` it sits still at the end of the hero title.
+
 ## 🗂️ Project structure
 
 ```text
@@ -89,6 +106,8 @@ src/
     ├── Contact.jsx    Footer.jsx
     ├── Buddy.jsx      ← bead buddy: scroll / click behaviour, speech bubble
     ├── beadSprite.js  ← bead grid, poses and the canvas bead renderer
+    ├── Goat.jsx       ← bead goat: walking, jumping and dragging on the page's text
+    ├── goatSprite.js  ← goat frames (run cycle, jump, graze) drawn from simple shapes
     └── ui.jsx         ← shared bits (reveal-on-scroll, buttons, tags)
 ```
 

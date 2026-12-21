@@ -5,7 +5,9 @@ import { buildGoat, GOAT_FRAMES, GOAT_W } from "./goatSprite";
 /*
  * A bead goat (Nhân's zodiac sign) that lives on the page's text: it stands on top of headings, paragraphs, tags
  * and buttons, trots along a line, leaps to another one, grazes, and leaps back into view when you scroll its line
- * away. At the end of the page it hops onto the footer next to the buddy. Click it for a "Baa!".
+ * away: as you scroll, once its line drifts out of the middle band (20%–80% of the screen height) it jumps back
+ * towards the middle. At the end of the page it hops onto the footer next to the buddy. Click it for a "Baa!", or
+ * drag it anywhere: let go and it drops onto the line of text underneath.
  * It is positioned in page coordinates, so while it stands still it scrolls with the text for free; JS only runs
  * (one rAF loop) while it walks or jumps, and timers otherwise.
  */
@@ -83,13 +85,14 @@ export default function Goat() {
   const rootRef = useRef(null);
   const hopRef = useRef(null);
   const canvasRef = useRef(null);
-  const api = useRef(null); // the effect's hop(), for the click handler
+  const bodyRef = useRef(null);
+  const api = useRef(null); // the effect's hop() and the "just dragged" flag, for the click handler
 
   useEffect(() => {
-    const root = rootRef.current, cv = canvasRef.current, g = cv.getContext("2d");
+    const root = rootRef.current, body = bodyRef.current, cv = canvasRef.current, g = cv.getContext("2d");
     const gw = frames.cssW, gh = frames.cssH, still = reduceMotion();
     let x = -gw, y = window.scrollY + window.innerHeight * 0.7, dir = 1, plat = null;
-    let shown = "", timer = 0, raf = 0, idle = 0, flying = false, arrived = false;
+    let shown = "", timer = 0, raf = 0, idle = 0, zoneRaf = 0, flying = false, arrived = false, drag = null;
 
     const draw = (name) => {
       if (name === shown) return;
@@ -127,6 +130,14 @@ export default function Goat() {
       raf = requestAnimationFrame(tick);
     };
     const visible = (p) => p && p.top > window.scrollY + NAV_H + 20 && p.top < window.scrollY + window.innerHeight - 4;
+    // the comfortable band while scrolling: 20%–80% of the screen height (the footer counts whenever it is on screen)
+    const inZone = (p) => {
+      if (!p || p.footer) return visible(p);
+      const sy = window.scrollY, vh = window.innerHeight;
+      return p.top > sy + Math.max(NAV_H + 20, vh * 0.2) && p.top < sy + vh * 0.8;
+    };
+    // out of the band, and there is a line inside it to go to (a page area with no text keeps it where it is)
+    const misplaced = () => !inZone(plat) && (!visible(plat) || findPlatforms(gw * 0.8).some(inZone));
     const spotOn = (p) => {
       const lo = p.left + gw * 0.4, hi = p.right - gw * 0.4;
       return lo < hi ? rand(lo, hi) : (p.left + p.right) / 2;
@@ -158,14 +169,33 @@ export default function Goat() {
         const u = 1 - t;
         x = u * u * x0 + 2 * u * t * ((x0 + tx) / 2) + t * t * tx;
         y = u * u * y0 + 2 * u * t * cy + t * t * y1;
-      }, () => {
-        flying = false;
-        plat = p;
-        draw("stand");
-        hopRef.current?.animate([{ transform: "scale(1.14, 0.84)" }, { transform: "none" }], { duration: 260, easing: "ease-out" });
-        if (p.footer && arrived) window.dispatchEvent(new CustomEvent("goat:arrive"));
-        later(next, rand(350, 900));
-      });
+      }, () => land(p));
+    };
+    const land = (p, after = () => later(next, rand(350, 900))) => {
+      flying = false;
+      plat = p;
+      draw("stand");
+      hopRef.current?.animate([{ transform: "scale(1.14, 0.84)" }, { transform: "none" }], { duration: 260, easing: "ease-out" });
+      if (p.footer && arrived) window.dispatchEvent(new CustomEvent("goat:arrive"));
+      after();
+    };
+    // let go after a drag: fall straight onto the line under the goat, or leap to the nearest line if there is none
+    const drop = () => {
+      const cands = findPlatforms(gw * 0.6);
+      const below = cands.filter((p) => x > p.left && x < p.right && p.top >= y - 8).sort((a, b) => a.top - b.top)[0];
+      const rest = () => later(() => graze(rand(3000, 5000)), 300); // it was put there on purpose: stay a while
+      if (!below) {
+        if (!cands.length) return later(leapIn, 500);
+        const p = cands.reduce((a, b) => (Math.hypot((b.left + b.right) / 2 - x, b.top - y) < Math.hypot((a.left + a.right) / 2 - x, a.top - y) ? b : a));
+        return jumpTo(p, Math.min(Math.max(x, p.left + gw * 0.4), p.right - gw * 0.4));
+      }
+      const x0 = x, y0 = y, tx = Math.min(Math.max(x, below.left + gw * 0.3), below.right - gw * 0.3);
+      flying = true;
+      draw("jump");
+      animate(Math.min(650, 160 + Math.sqrt(below.top - y0 + 1) * 28), (t) => {
+        x = x0 + (tx - x0) * t;
+        y = y0 + (below.top - y0) * t * t; // gravity: starts slow, lands fast
+      }, () => land(below, rest));
     };
     const graze = (ms) => {
       const end = performance.now() + ms;
@@ -181,18 +211,21 @@ export default function Goat() {
       };
       tick();
     };
-    // the goat's line left the screen: leap back in from the edge it went out of, onto a line near it
+    // the goat's line drifted out of the band or off the screen: jump to a line near the middle of the screen,
+    // starting from the screen edge if it was already out of sight
     const leapIn = () => {
-      const cands = findPlatforms(gw * 0.8);
+      const all = findPlatforms(gw * 0.8), zone = all.filter(inZone), cands = zone.length ? zone : all;
       if (!cands.length) return later(leapIn, 700);
       const vt = window.scrollY, vb = vt + window.innerHeight, maxY = document.documentElement.scrollHeight - 2;
       if (y < vt + NAV_H) y = vt + NAV_H;
       else if (y > vb) y = Math.min(vb + gh, maxY);
-      const p = cands.reduce((a, b) => (Math.abs(b.top - y) < Math.abs(a.top - y) ? b : a));
+      const mid = vt + window.innerHeight * 0.5;
+      const p = cands.reduce((a, b) => (Math.abs(b.top - mid) < Math.abs(a.top - mid) ? b : a));
       jumpTo(p, spotOn(p));
     };
     const pickJump = () => {
-      const cands = findPlatforms(gw * 0.8).filter((p) => !samePlat(p, plat));
+      const all = findPlatforms(gw * 0.8).filter((p) => !samePlat(p, plat)), zone = all.filter(inZone);
+      const cands = zone.length ? zone : all;
       const near = cands.filter((p) => {
         const d = Math.hypot(spotOn(p) - x, p.top - y);
         return d > 60 && d < 460;
@@ -220,12 +253,62 @@ export default function Goat() {
       stop();
       jumpTo(plat || { left: x - 1, right: x + 1, top: y }, x);
     };
-    api.current = { hop };
+    api.current = { hop, dragged: false };
+
+    const onDown = (e) => {
+      api.current.dragged = false;
+      if (still || (e.pointerType === "mouse" && e.button !== 0)) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
+    };
+    const onMove = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved) {
+        if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return; // a small wobble is still a click
+        drag.moved = true;
+        try {
+          body.setPointerCapture(e.pointerId); // keep getting moves when the pointer outruns the goat
+        } catch {
+          /* the pointer was already released */
+        }
+        stop();
+        flying = true; // nothing else moves the goat while it is held
+        plat = null;
+        draw("jump");
+        root.classList.add("is-held");
+      }
+      if (Math.abs(e.pageX - x) > 1) dir = Math.sign(e.pageX - x);
+      x = Math.min(Math.max(e.pageX, gw / 2), window.innerWidth - gw / 2);
+      y = e.pageY + gh * 0.45; // held by the back: the pointer sits on its body
+      place();
+    };
+    const onUp = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      api.current.dragged = true; // swallow the click that follows the release
+      root.classList.remove("is-held");
+      flying = false;
+      drop();
+    };
+    body.addEventListener("pointerdown", onDown);
+    body.addEventListener("pointermove", onMove);
+    body.addEventListener("pointerup", onUp);
+    body.addEventListener("pointercancel", onUp);
 
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const atEnd = max > 0 && window.scrollY / max > 0.985;
       if (!atEnd) arrived = false;
+      // left the 20%–80% band mid-scroll: jump back towards the middle right away, scrolling down or up
+      if (!zoneRaf) {
+        zoneRaf = requestAnimationFrame(() => {
+          zoneRaf = 0;
+          if (flying || drag || atEnd || !misplaced()) return;
+          stop();
+          leapIn();
+        });
+      }
       clearTimeout(idle);
       // wait for the scroll to settle, then come back into view (or go meet the buddy at the end)
       idle = setTimeout(() => {
@@ -238,7 +321,7 @@ export default function Goat() {
             return jumpTo(footer, footer.right - gw * 0.6);
           }
         }
-        if (!visible(plat)) {
+        if (!drag && misplaced()) {
           stop();
           leapIn();
         }
@@ -275,6 +358,11 @@ export default function Goat() {
     return () => {
       stop();
       clearTimeout(idle);
+      cancelAnimationFrame(zoneRaf);
+      body.removeEventListener("pointerdown", onDown);
+      body.removeEventListener("pointermove", onMove);
+      body.removeEventListener("pointerup", onUp);
+      body.removeEventListener("pointercancel", onUp);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
@@ -282,6 +370,10 @@ export default function Goat() {
 
   const baaTimer = useRef(0);
   const onClick = () => {
+    if (api.current?.dragged) {
+      api.current.dragged = false;
+      return;
+    }
     api.current?.hop();
     setBaa(true);
     clearTimeout(baaTimer.current);
@@ -295,7 +387,13 @@ export default function Goat() {
         <span className={`goat__baa ${baa ? "is-on" : ""}`.trim()} aria-live="polite">
           {baa ? "Baa!" : ""}
         </span>
-        <button type="button" className="goat__body" onClick={onClick} aria-label="Goat (Year of the Goat): say baa">
+        <button
+          ref={bodyRef}
+          type="button"
+          className="goat__body"
+          onClick={onClick}
+          aria-label="Goat (Year of the Goat): click to say baa, drag to move it"
+        >
           <canvas
             ref={canvasRef}
             width={frames.out.stand.width}

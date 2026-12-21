@@ -675,6 +675,9 @@ h1, h2, h3 {
 .goat__hop { position: relative; display: block; transform-origin: 50% 100%; }
 .goat__body { display: block; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 10px; }
 .goat__body canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.goat__body { touch-action: none; cursor: grab; } /* drag it on touch screens without scrolling the page */
+.goat.is-held .goat__body { cursor: grabbing; }
+.goat.is-held .goat__hop { rotate: -8deg; scale: 1.08; transition: rotate 120ms var(--ease), scale 120ms var(--ease); }
 .goat[data-dir="left"] .goat__body canvas { transform: scaleX(-1); }
 .goat__baa {
   position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50% 0; pointer-events: none; white-space: nowrap;
@@ -709,6 +712,7 @@ h1, h2, h3 {
   .skill .tag, .xp .xp__bullets li { opacity: 1 !important; translate: none !important; transition: none !important; }
   .cert__icon svg { animation: none !important; }
   .goat__baa { transition: opacity 150ms linear; transform: none; }
+  .goat__body { cursor: pointer; } /* it does not move under reduced motion, so no drag cursor */
   .hero__title em::after { animation: none; transform: scaleX(1); }
   .btn, .pcard { translate: none !important; }
   .btn:active { scale: 1; }
