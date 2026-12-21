@@ -54,6 +54,21 @@ Warm editorial look: off-white paper, near-black ink and one terracotta accent, 
 - **Light on JS:** scroll reveals and active-nav highlighting use `IntersectionObserver`, no animation library
 - **Responsive:** fluid spacing with `clamp()`, tuned for phones up to wide desktops
 
+## 🧸 Bead buddy
+
+A small bead-art ("hạt cườm", like perler beads) version of me lives in the bottom-right corner.
+
+- **Where it comes from:** the profile photo was redrawn as flat cel-shaded art, then cut into a 64 × 82 bead grid. Each cell takes the colour that covers most of it, stray beads are cleaned up and a dark-brown outline goes around the silhouette.
+- **Drawn in code:** the grid lives in `beadSprite.js` as rows of letters, one letter per colour. Eyes, mouth, blush and the heart are drawn on top per pose, and every bead is painted on a `<canvas>` with a lighter rim and a shine dot. No image files.
+- **What it does:**
+  - stays hidden in the hero;
+  - ducks while you scroll, eyes following the direction;
+  - pops back up when scrolling stops and says a line about the section in view;
+  - click it to cycle poses (wink, smile, holding a heart) with a burst of bead hearts;
+  - hover or tap opens a speech bubble with "Back to top" and "Say hi";
+  - **×** tucks it away, remembered in `localStorage`, and a small heart tab brings it back.
+- **Light:** frames are rendered once at 2 CSS px per bead (sharp on high-DPI screens), the idle loop is a few `setTimeout` steps, and with `prefers-reduced-motion` it stays still.
+
 ## 🗂️ Project structure
 
 ```text
@@ -65,6 +80,8 @@ src/
     ├── Navbar.jsx     Hero.jsx      About.jsx
     ├── Experience.jsx Projects.jsx  Skills.jsx
     ├── Contact.jsx    Footer.jsx
+    ├── Buddy.jsx      ← bead buddy: scroll / click behaviour, speech bubble
+    ├── beadSprite.js  ← bead grid, poses and the canvas bead renderer
     └── ui.jsx         ← shared bits (reveal-on-scroll, buttons, tags)
 ```
 
