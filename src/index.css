@@ -539,16 +539,14 @@ h1, h2, h3 {
 }
 .buddy__actor canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
 .buddy__actor:focus-visible { outline-offset: -2px; }
-.buddy[data-state="peek"] .buddy__actor { transform: translateY(14%); }
-.buddy[data-state="open"] .buddy__actor { transform: translateY(2%); }
-/* while the page scrolls the buddy ducks so only its head and eyes peek out */
-.buddy[data-state="duck"] .buddy__actor { transform: translateY(58%); transition-duration: 260ms; transition-timing-function: var(--ease); }
+/* fully up, so the flat waist line stands on the screen edge or on the footer */
+.buddy[data-state="peek"] .buddy__actor, .buddy[data-state="open"] .buddy__actor { transform: none; }
 .buddy[data-state="hidden"] .buddy__actor, .buddy[data-state="tucked"] .buddy__actor { transform: translateY(115%); pointer-events: none; }
 
 /* idle bob in two steps, like a sprite; the happy pose adds a hop */
 .buddy__bob { display: block; animation: buddy-bob 1.6s steps(2) infinite; }
 .buddy[data-pose="happy"] .buddy__bob { animation: buddy-hop 560ms steps(3) infinite; }
-.buddy[data-state="duck"] .buddy__bob, .buddy[data-state="hidden"] .buddy__bob { animation: none; }
+.buddy[data-state="hidden"] .buddy__bob { animation: none; }
 @keyframes buddy-bob { 50% { transform: translateY(-3px); } }
 @keyframes buddy-hop { 0%, 100% { transform: none; } 50% { transform: translateY(-8px); } }
 

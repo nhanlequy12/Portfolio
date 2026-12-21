@@ -58,12 +58,19 @@ Warm editorial look: off-white paper, near-black ink and one terracotta accent, 
 
 A small bead-art ("hạt cườm", like perler beads) version of me lives in the bottom-right corner.
 
+<p align="center">
+  <img src="docs/bead-buddy.png" width="760" alt="Bead-art portrait in four poses: smiling, winking, holding a heart, and looking down while the page scrolls" />
+  <br/>
+  <sub>Smiling · winking · holding a heart · looking down while you scroll</sub>
+</p>
+
 - **Where it comes from:** the profile photo was redrawn as flat cel-shaded art, then cut into a 64 × 82 bead grid. Each cell takes the colour that covers most of it, stray beads are cleaned up and a dark-brown outline goes around the silhouette.
 - **Drawn in code:** the grid lives in `beadSprite.js` as rows of letters, one letter per colour. Eyes, mouth, blush and the heart are drawn on top per pose, and every bead is painted on a `<canvas>` with a lighter rim and a shine dot. No image files.
 - **What it does:**
-  - stays hidden in the hero;
-  - ducks while you scroll, eyes following the direction;
-  - pops back up when scrolling stops and says a line about the section in view;
+  - rises in as soon as the page loads and says hi;
+  - while you scroll, its eyes follow the direction;
+  - when scrolling stops it says a line about the section in view;
+  - at the bottom of the page it stands on top of the footer instead of covering it;
   - click it to cycle poses (wink, smile, holding a heart) with a burst of bead hearts;
   - hover or tap opens a speech bubble with "Back to top" and "Say hi";
   - **×** tucks it away, remembered in `localStorage`, and a small heart tab brings it back.

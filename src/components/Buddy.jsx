@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { buildGrid, renderGrid, FRAMES, W, HEART, HEART_W } from "./beadSprite";
 
 /*
- * Bead-style portrait of Nhân (Codex redrew the profile photo, then it was cut into beads) in the bottom-right corner. It appears once the hero is scrolled past, ducks while the page
- * scrolls (eyes following the direction), pops back up when scrolling stops and comments on the section in view.
+ * Bead-style portrait of Nhân (Codex redrew the profile photo, then it was cut into beads) in the bottom-right corner. It rises in when the page loads,
+ * looks up or down while the page scrolls and comments on the section in view once scrolling stops.
  * Hover / focus / tap opens a speech bubble with shortcuts; click cycles poses; × tucks it away (remembered).
  */
 const SECTION_LINES = {
+  hero: "Hi, I'm Nhân! Scroll down to see what I've built.",
   about: "Hi! I'm Nhân, a final-year CS student at UIT.",
   experience: "At Bosch I worked on AOSP and a custom VHAL service.",
   projects: "Tap “View details” on a card to see how it was built.",
@@ -56,7 +57,8 @@ export default function Buddy() {
   const [frames] = useState(buildFrames);
   const canvasRef = useRef(null);
   const rootRef = useRef(null);
-  const [mode, setMode] = useState("hidden"); // hidden | peek | duck
+  const [shown, setShown] = useState(false);
+  const [moving, setMoving] = useState(false);
   const [dir, setDir] = useState("down");
   const [open, setOpen] = useState(false);
   const [tucked, setTucked] = useState(readTucked);
@@ -73,9 +75,10 @@ export default function Buddy() {
     lineTimer.current = setTimeout(() => setAnnounce(false), ms);
   };
 
-  // scroll: show past the hero, duck while moving, settle and comment on a new section
+  // rise in on load; while scrolling the eyes follow the direction, once it settles comment on a new section
   useEffect(() => {
     let lastY = window.scrollY, frame = 0, settle = 0, lastSection = "";
+    const enter = setTimeout(() => setShown(true), 250);
     const sectionInView = () => {
       let id = "";
       for (const s of SECTIONS) {
@@ -87,8 +90,6 @@ export default function Buddy() {
     const update = (moving) => {
       frame = 0;
       const y = window.scrollY;
-      const hero = document.getElementById("hero");
-      const past = y > (hero ? hero.offsetHeight * 0.6 : 400);
       if (y !== lastY) setDir(y > lastY ? "down" : "up");
       lastY = y;
       // stand on the footer instead of covering its links
@@ -96,13 +97,8 @@ export default function Buddy() {
       if (rootRef.current && footer) {
         rootRef.current.style.bottom = `${Math.max(0, window.innerHeight - footer.getBoundingClientRect().top)}px`;
       }
-      if (!past) {
-        setMode("hidden");
-        setOpen(false);
-        return;
-      }
       if (moving) setOpen(false); // an open bubble would sit over the text being scrolled to
-      setMode(moving && !reduceMotion() ? "duck" : "peek");
+      setMoving(moving && !reduceMotion());
       if (!moving) {
         const s = sectionInView();
         if (s && s !== lastSection) {
@@ -124,6 +120,7 @@ export default function Buddy() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
       clearTimeout(settle);
+      clearTimeout(enter);
       clearTimeout(lineTimer.current);
     };
   }, []);
@@ -142,7 +139,7 @@ export default function Buddy() {
   }, [open]);
 
   const pose =
-    mode === "duck" ? dir
+    moving ? dir
     : clickIdx >= 0 && (open || announce) ? CLICK_POSES[clickIdx][0]
     : open || announce ? "wink"
     : "idle";
@@ -168,9 +165,9 @@ export default function Buddy() {
       t = setTimeout(step, name === "blink" ? 160 : pose === "idle" ? 420 : 280);
     };
     draw();
-    if (seq.length > 1 && !reduceMotion() && mode !== "hidden") t = setTimeout(step, 280);
+    if (seq.length > 1 && !reduceMotion() && shown) t = setTimeout(step, 280);
     return () => clearTimeout(t);
-  }, [frames, pose, mode]);
+  }, [frames, pose, shown]);
 
   const onActorClick = () => {
     const next = (clickIdx + 1) % CLICK_POSES.length;
@@ -193,7 +190,7 @@ export default function Buddy() {
   };
 
   if (!frames) return null;
-  const state = mode === "hidden" ? "hidden" : tucked ? "tucked" : open ? "open" : mode;
+  const state = !shown ? "hidden" : tucked ? "tucked" : open ? "open" : "peek";
   const showBubble = state === "open" || (state === "peek" && announce);
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
