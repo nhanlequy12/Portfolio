@@ -332,7 +332,7 @@ h1, h2, h3 {
   animation: fade 900ms 650ms var(--ease-out-expo) both;
 }
 .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 24s linear infinite; }
-.badge text { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.22em; fill: #fff; }
+.badge text { font-family: var(--font-mono); font-size: 9.2px; letter-spacing: 0.1em; fill: #fff; }
 .badge__center { position: relative; z-index: 1; font-family: var(--font-display); font-style: italic; font-size: 1.9rem; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .sticker {

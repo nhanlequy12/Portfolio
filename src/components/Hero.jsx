@@ -56,7 +56,8 @@ export default function Hero() {
                 <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
               </defs>
               <text>
-                <textPath href="#badge-circle">{BADGE_TEXT}</textPath>
+                {/* spread to exactly one lap (2π·38) so the last "·" keeps its gap before "OPEN" at the seam */}
+                <textPath href="#badge-circle" textLength={2 * Math.PI * 38} lengthAdjust="spacing">{BADGE_TEXT}</textPath>
               </text>
             </svg>
             <span className="badge__center">N.</span>
