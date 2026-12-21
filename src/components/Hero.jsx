@@ -1,8 +1,10 @@
+import { Fragment } from "react";
 import { Button, ArrowIcon, GithubIcon } from "./ui";
 import { PROFILE } from "../data";
 import avatar from "../assets/avatar.jpg";
 
 const BADGE_TEXT = "OPEN TO WORK · AI ENGINEER · HCMC · ";
+const LINE_2 = "I build AI that ships.".split(" ");
 
 export default function Hero() {
   const delay = (ms) => ({ animationDelay: `${ms}ms` });
@@ -11,17 +13,25 @@ export default function Hero() {
     <section id="hero" className="hero">
       <div className="container hero__grid">
         <div className="hero__text">
-          <h1 className="hero__title rise" style={delay(120)}>
-            Hi, I'm <em>{PROFILE.shortName}.</em>
+          <h1 className="hero__title">
+            <span className="rise hero__line" style={delay(120)}>
+              Hi, I'm <em>{PROFILE.shortName}.</em>
+            </span>
             <br />
-            I build AI that ships.
+            {/* words appear one at a time behind a blinking caret, like they are being typed */}
+            {LINE_2.map((w, i) => (
+              <Fragment key={w}>
+                <span className="hero__word" style={{ "--i": i }}>{w}</span>{" "}
+              </Fragment>
+            ))}
+            <span className="hero__caret" aria-hidden="true" />
           </h1>
 
-          <p className="hero__lead rise" style={delay(240)}>
+          <p className="hero__lead rise" style={delay(640)}>
             {PROFILE.tagline}
           </p>
 
-          <div className="hero__cta rise" style={delay(360)}>
+          <div className="hero__cta">
             <Button href="#projects" variant="primary">
               See my work <ArrowIcon />
             </Button>

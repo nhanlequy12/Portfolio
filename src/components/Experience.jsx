@@ -1,4 +1,4 @@
-import { SectionHeader, Tag } from "./ui";
+import { Reveal, SectionHeader, Tag } from "./ui";
 import { EXPERIENCE } from "../data";
 
 export default function Experience() {
@@ -13,7 +13,7 @@ export default function Experience() {
           }
         />
         {EXPERIENCE.map((job) => (
-          <article className="xp" key={job.company}>
+          <Reveal as="article" className="xp" key={job.company}>
             <div className="xp__period">
               {job.period}
               <small>{job.location}</small>
@@ -32,7 +32,7 @@ export default function Experience() {
                 ))}
               </div>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

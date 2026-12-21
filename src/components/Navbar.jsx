@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { SunIcon, MoonIcon } from "./ui";
 
 const LINKS = [
   { id: "about", label: "About" },
@@ -11,7 +12,24 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("hero");
   const [open, setOpen] = useState(false);
+  // index.html sets data-theme before first paint (saved choice, else the OS setting)
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
   const progressRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#131211" : "#FAF8F3");
+  }, [dark]);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // storage blocked (private mode): the choice just lasts for this visit
+    }
+  };
 
   // Scroll progress and the scrolled flag: one rAF per frame, progress written straight to the DOM.
   useEffect(() => {
@@ -70,6 +88,17 @@ export default function Navbar() {
         </a>
 
         <button
+          type="button"
+          className="nav__theme"
+          aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+          onClick={toggleTheme}
+        >
+          <SunIcon className="nav__theme-sun" />
+          <MoonIcon className="nav__theme-moon" />
+        </button>
+
+        <button
+          type="button"
           className={`nav__burger ${open ? "nav__burger--open" : ""}`}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}

@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { Reveal, SectionHeader, Tag, Button, ArrowIcon, GithubIcon, ChevronIcon } from "./ui";
 import { PROJECTS, PROFILE } from "../data";
 
@@ -13,13 +13,36 @@ function ProjectLink({ link }) {
   );
 }
 
-function Bullets({ items }) {
+/* "View details" toggle plus the collapsible bullet list. Collapsed content is inert so it is never focusable. */
+function ProjectDetails({ p }) {
+  const [open, setOpen] = useState(false);
+  const panelId = `${p.id}-details`;
+
   return (
-    <ul className="bullets">
-      {items.map((b) => (
-        <li key={b}>{b}</li>
-      ))}
-    </ul>
+    <>
+      <div className="pcard__actions">
+        <button
+          type="button"
+          className="pcard__toggle"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? "Hide details" : "View details"}
+          <ChevronIcon className="pcard__chev" />
+        </button>
+        <ProjectLink link={p.link} />
+      </div>
+      <div id={panelId} className={`pcard__more ${open ? "is-open" : ""}`.trim()} inert={!open}>
+        <div className="pcard__more-inner">
+          <ul className="bullets">
+            {p.bullets.map((b, i) => (
+              <li key={b} style={{ "--i": i }}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -39,13 +62,12 @@ function FeaturedCard({ p }) {
         <CardTop kind={`Featured · ${p.kind}`} period={p.period} />
         <h3 className="pcard__title">{p.title}</h3>
         <p className="pcard__summary">{p.summary}</p>
-        <Bullets items={p.bullets} />
         <div className="tags">
           {p.tags.map((t) => (
             <Tag key={t} orange>{t}</Tag>
           ))}
         </div>
-        <ProjectLink link={p.link} />
+        <ProjectDetails p={p} />
       </div>
 
       <div className="pcard__aside">
@@ -54,8 +76,12 @@ function FeaturedCard({ p }) {
           <div className="pipeline__flow">
             {p.pipeline.map((node, i) => (
               <Fragment key={node}>
-                <span className="pipeline__node">{node}</span>
-                {i < p.pipeline.length - 1 && <ChevronIcon className="pipeline__arrow" />}
+                <span className="pipeline__node" style={{ "--i": i * 2 }}>{node}</span>
+                {i < p.pipeline.length - 1 && (
+                  <span className="pipeline__arrow" style={{ "--i": i * 2 + 1 }}>
+                    <ChevronIcon />
+                  </span>
+                )}
               </Fragment>
             ))}
           </div>
@@ -69,9 +95,11 @@ function FeaturedCard({ p }) {
   );
 }
 
+const DIRECTIONS = ["left", "up", "right"];
+
 function Card({ p, index }) {
   return (
-    <Reveal as="article" className="pcard" delay={index * 100}>
+    <Reveal as="article" className="pcard" from={DIRECTIONS[index % 3]} delay={index * 100}>
       <CardTop kind={p.kind} period={p.period} />
       <h3 className="pcard__title">{p.title}</h3>
       <p className="pcard__summary">{p.summary}</p>
@@ -88,13 +116,12 @@ function Card({ p, index }) {
           {p.metricNote && <p className="metrics__note">{p.metricNote}</p>}
         </div>
       )}
-      <Bullets items={p.bullets} />
       <div className="tags">
         {p.tags.map((t) => (
           <Tag key={t}>{t}</Tag>
         ))}
       </div>
-      <ProjectLink link={p.link} />
+      <ProjectDetails p={p} />
     </Reveal>
   );
 }

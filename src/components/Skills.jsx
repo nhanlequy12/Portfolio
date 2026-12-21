@@ -38,14 +38,14 @@ export default function Skills() {
         </div>
 
         {CERTIFICATIONS.map((c) => (
-          <div className="cert" key={c.title}>
+          <Reveal className="cert" key={c.title}>
             <div className="cert__icon"><AwardIcon /></div>
             <div>
               <div className="cert__title">{c.title}</div>
               <div className="cert__issuer">Certification · {c.issuer}</div>
             </div>
             <span className="cert__year">{c.year}</span>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

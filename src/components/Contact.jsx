@@ -1,10 +1,10 @@
-import { Button, ArrowIcon, GithubIcon } from "./ui";
+import { Reveal, Button, ArrowIcon, GithubIcon, CopyEmail } from "./ui";
 import { PROFILE } from "../data";
 
 export default function Contact() {
   return (
     <section id="contact" className="section contact">
-      <div className="container">
+      <Reveal className="container">
           <h2 className="contact__title">
             Let's build something <em>useful.</em>
           </h2>
@@ -12,9 +12,8 @@ export default function Contact() {
             Open to AI / ML engineering roles, research collaborations and interesting side projects.
             The fastest way to reach me is email.
           </p>
-          <a href={`mailto:${PROFILE.email}`} className="contact__email">
-            {PROFILE.email}
-          </a>
+          <CopyEmail email={PROFILE.email} className="contact__email" />
+          <p className="contact__hint">Click the address to copy it</p>
           <div className="contact__links">
             <Button href={PROFILE.linkedin} variant="primary">
               LinkedIn <ArrowIcon />
@@ -29,7 +28,7 @@ export default function Contact() {
               {PROFILE.phone}
             </Button>
           </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

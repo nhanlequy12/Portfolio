@@ -1,4 +1,4 @@
-import { SectionHeader } from "./ui";
+import { Reveal, SectionHeader, CopyEmail } from "./ui";
 import { PROFILE, EDUCATION } from "../data";
 import avatar from "../assets/avatar.jpg";
 
@@ -22,7 +22,7 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container about__grid">
-        <div className="about__card">
+        <Reveal className="about__card" from="left">
           <div className="about__card-head">
             <span className="about__avatar"><img src={avatar} alt={PROFILE.name} width="1280" height="853" loading="lazy" decoding="async" /></span>
             <div>
@@ -35,7 +35,9 @@ export default function About() {
               <div className="fact" key={k}>
                 <span className="fact__k">{k}</span>
                 <span className="fact__v">
-                  {href ? (
+                  {k === "Email" ? (
+                    <CopyEmail email={v} />
+                  ) : href ? (
                     <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
                       {v}
                     </a>
@@ -46,9 +48,9 @@ export default function About() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal from="right" delay={120}>
           <SectionHeader
             title={
               <>
@@ -87,7 +89,7 @@ export default function About() {
               <li>Open to AI / ML engineering roles and research collaborations.</li>
             </ul>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

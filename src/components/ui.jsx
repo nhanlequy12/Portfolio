@@ -1,38 +1,32 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 /*
- * Fades content in as it scrolls into view. Anything already on screen when the
- * page mounts is shown at once, so the first viewport never starts blank.
+ * Slides content in from `from` (up | left | right | wipe) while it is on screen.
+ * Once it scrolls out it hides again (off screen, so unseen) and replays on the way back:
+ * "past" = left above the viewport, so it re-enters from the top.
  */
-export function Reveal({ children, className = "", delay = 0, as: Tag = "div", style }) {
+export function Reveal({ children, className = "", delay = 0, from = "up", as: Tag = "div", style }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState("below");
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window) || el.getBoundingClientRect().top < window.innerHeight) {
-      setVisible(true);
-      return;
-    }
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
+        setState(entry.isIntersecting ? "in" : entry.boundingClientRect.top < 0 ? "past" : "below");
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { rootMargin: "0px 0px -8% 0px" }
     );
-    obs.observe(el);
+    obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
 
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? "in" : ""} ${className}`.trim()}
-      style={{ ...(delay ? { transitionDelay: `${delay}ms` } : {}), ...style }}
+      data-from={from}
+      className={`reveal ${state === "below" ? "" : state} ${className}`.trim()}
+      style={{ ...(delay ? { "--d": `${delay}ms` } : {}), ...style }}
     >
       {children}
     </Tag>
@@ -42,11 +36,59 @@ export function Reveal({ children, className = "", delay = 0, as: Tag = "div", s
 export function SectionHeader({ title, sub }) {
   return (
     <div className="sh">
-      <h2 className="sh__title">{title}</h2>
-      {sub && <p className="sh__sub">{sub}</p>}
+      <Reveal as="h2" from="wipe" className="sh__title">{title}</Reveal>
+      {sub && <Reveal as="p" className="sh__sub" delay={150}>{sub}</Reveal>}
     </div>
   );
 }
+
+/* Click copies the address and shows a toast; without clipboard access the mailto link opens as before. */
+export function CopyEmail({ email, className }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const onClick = async (e) => {
+    if (!navigator.clipboard) return;
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      window.location.href = `mailto:${email}`;
+      return;
+    }
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <>
+      <a href={`mailto:${email}`} className={className} onClick={onClick} title="Click to copy" aria-label={`Copy email ${email}`}>
+        {email}
+      </a>
+      {createPortal(
+        <span className={`toast ${copied ? "toast--on" : ""}`.trim()} role="status">
+          {copied ? "Email copied to clipboard" : ""}
+        </span>,
+        document.body
+      )}
+    </>
+  );
+}
+
+export const SunIcon = ({ className }) => (
+  <svg {...stroke} className={className}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
+
+export const MoonIcon = ({ className }) => (
+  <svg {...stroke} className={className}>
+    <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z" />
+  </svg>
+);
 
 export function Tag({ children, orange = false }) {
   return <span className={`tag ${orange ? "tag--orange" : ""}`.trim()}>{children}</span>;
