@@ -30,8 +30,8 @@ The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no
 | Section | Content |
 |---|---|
 | **Hero** | One-line pitch, focus areas (diffusion models · RAG · LLM agents · MLOps) and a contact card |
-| **About** | Short background: CS graduate of UIT (VNUHCM), AI Engineer Intern at LetranLaw, what kind of AI work I like |
-| **Experience** | A journey timeline (UIT → NVIDIA certificate → Bosch → graduation → LetranLaw), then AI Engineer Intern at LetranLaw and Software Engineering Intern at Bosch Global Software Technologies |
+| **About** | Short background: CS graduate of UIT (VNUHCM), AI Engineer at LetranLaw, what kind of AI work I like |
+| **Experience** | A journey timeline (UIT → NVIDIA certificate → Bosch → graduation → LetranLaw), then AI Engineer at LetranLaw and Software Engineering Intern at Bosch Global Software Technologies |
 | **Projects** | AI assistant on Microsoft Teams, Virtual Try-On with diffusion, RAG & quiz platform, network anomaly detection with MLflow |
 | **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, backend & MLOps, databases, tools |
 | **Contact** | Email, LinkedIn, GitHub, Facebook |

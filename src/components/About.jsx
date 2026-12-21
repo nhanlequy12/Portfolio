@@ -60,7 +60,7 @@ export default function About() {
           />
           <div className="about__body">
             <p>
-              I'm a Computer Science graduate of <strong>UIT (VNUHCM)</strong>, now an AI Engineer Intern at
+              I'm a Computer Science graduate of <strong>UIT (VNUHCM)</strong>, now an AI Engineer at
               <strong>LetranLaw</strong>, and I like the part of AI engineering where a paper stops being a paper. I focus on deep learning model design and robust
               data processing to drive practical business solutions.
             </p>

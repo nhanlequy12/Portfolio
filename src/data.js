@@ -33,13 +33,13 @@ export const JOURNEY = [
   { date: "2025", title: "NVIDIA Certificate", text: "Applications of AI for Anomaly Detection" },
   { date: "08/2025 – 02/2026", title: "Bosch Global Software", text: "Software Engineering Intern · AOSP / VHAL" },
   { date: "26/11/2026", title: "Graduated", text: "B.Sc. Computer Science, UIT · VNUHCM" },
-  { date: "26/10/2026 – now", title: "LetranLaw", text: "AI Engineer Intern", current: true },
+  { date: "26/10/2026 – now", title: "LetranLaw", text: "AI Engineer", current: true },
 ];
 
 export const EXPERIENCE = [
   {
     company: "LetranLaw",
-    role: "AI Engineer Intern",
+    role: "AI Engineer",
     period: "10/2026 – Present",
     bullets: [
       "Building an internal AI executive assistant on Microsoft Teams that turns one message into emails, tasks, meetings and plans (see Projects).",
