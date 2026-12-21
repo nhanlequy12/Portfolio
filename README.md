@@ -1,18 +1,101 @@
-# React + Vite
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1b1917,50:8f3f22,100:d97757&height=200&section=header&text=Portfolio&fontSize=50&fontColor=faf8f3&fontAlignY=36&desc=Le%20Quy%20Nhan%20%C2%B7%20AI%20Engineer&descSize=18&descAlignY=58&animation=fadeIn" width="100%" alt="Portfolio — Le Quy Nhan, AI Engineer" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<div align="center">
 
-Currently, two official plugins are available:
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&pause=1200&color=D97757&center=true&vCenter=true&width=600&lines=I+build+AI+that+ships.;Research+in%2C+product+out." alt="I build AI that ships." />
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<br/><br/>
 
-## React Compiler
+[![Live site](https://img.shields.io/badge/Live%20site-nhanlequy12.github.io%2FPortfolio-ad4e2c?style=for-the-badge&logo=githubpages&logoColor=white)](https://nhanlequy12.github.io/Portfolio/)
+[![GitHub profile](https://img.shields.io/badge/GitHub-nhanlequy12-1b1917?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nhanlequy12)
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+![React 19](https://img.shields.io/badge/React-19-26231f?style=flat-square&labelColor=1b1917&logo=react&logoColor=e08a6c)
+![Vite 8](https://img.shields.io/badge/Vite-8-26231f?style=flat-square&labelColor=1b1917&logo=vite&logoColor=e08a6c)
+![React Compiler](https://img.shields.io/badge/React%20Compiler-on-26231f?style=flat-square&labelColor=1b1917&logo=react&logoColor=e08a6c)
+![No UI library](https://img.shields.io/badge/CSS-hand--written-26231f?style=flat-square&labelColor=1b1917&logo=css&logoColor=e08a6c)
+![Deploy](https://img.shields.io/badge/deploy-gh--pages-26231f?style=flat-square&labelColor=1b1917&logo=githubpages&logoColor=e08a6c)
 
-Note: This will impact Vite dev & build performances.
+</div>
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ☕ About
+
+My personal site: who I am, what I've shipped and how to reach me. It mirrors my CV, so recruiters can read it in a minute and engineers can click straight into the projects.
+
+The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no CSS framework, only two runtime dependencies (`react`, `react-dom`).
+
+## 🧭 What's on the page
+
+| Section | Content |
+|---|---|
+| **Hero** | One-line pitch, focus areas (diffusion models · RAG · LLM agents · MLOps) and a contact card |
+| **About** | Short background: final-year CS at UIT (VNUHCM), what kind of AI work I like |
+| **Experience** | Software Engineering Intern at Bosch Global Software Technologies |
+| **Projects** | AI assistant on Microsoft Teams, Virtual Try-On with diffusion, RAG & quiz platform, network anomaly detection with MLflow |
+| **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, backend & MLOps, databases, tools |
+| **Contact** | Email, LinkedIn, GitHub, Facebook |
+
+## 🎨 Design
+
+Warm editorial look: off-white paper, near-black ink and one terracotta accent, with a dark band for the Projects section.
+
+<p>
+  <img src="https://img.shields.io/badge/paper-%23faf8f3-faf8f3?style=for-the-badge&labelColor=1b1917" />
+  <img src="https://img.shields.io/badge/cream-%23e9e1d1-e9e1d1?style=for-the-badge&labelColor=1b1917" />
+  <img src="https://img.shields.io/badge/orange-%23d97757-d97757?style=for-the-badge&labelColor=1b1917" />
+  <img src="https://img.shields.io/badge/terracotta-%23ad4e2c-ad4e2c?style=for-the-badge&labelColor=1b1917" />
+  <img src="https://img.shields.io/badge/ink-%231b1917-35312c?style=for-the-badge&labelColor=1b1917" />
+</p>
+
+- **Type:** Fraunces (display) · DM Sans (body) · JetBrains Mono (labels)
+- **Contrast-checked colors:** the bright orange is only used for fills, frames and dots; text uses the darker terracotta (5.1:1 on paper)
+- **Accessible by default:** skip-to-content link, visible focus rings, `prefers-reduced-motion` respected
+- **Light on JS:** scroll reveals and active-nav highlighting use `IntersectionObserver`, no animation library
+- **Responsive:** fluid spacing with `clamp()`, tuned for phones up to wide desktops
+
+## 🗂️ Project structure
+
+```text
+src/
+├── data.js            ← single source of truth: profile, experience, projects, skills
+├── App.jsx            ← page layout
+├── index.css          ← design tokens + all styles
+└── components/
+    ├── Navbar.jsx     Hero.jsx      About.jsx
+    ├── Experience.jsx Projects.jsx  Skills.jsx
+    ├── Contact.jsx    Footer.jsx
+    └── ui.jsx         ← shared bits (reveal-on-scroll, buttons, tags)
+```
+
+> [!TIP]
+> To update the content, edit **`src/data.js`** only. Every section reads from it, so you never touch the components to add a project or change a job.
+
+## 🚀 Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173/Portfolio/
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run deploy` | Build, then publish `dist/` to the `gh-pages` branch |
+
+The site is served from `/Portfolio/` (set as `base` in `vite.config.js`). If you fork it under another repo name, change that value.
+
+---
+
+<div align="center">
+
+<b>Le Quy Nhan</b> · AI Engineer · Ho Chi Minh City
+<br/>
+<a href="mailto:nhan.lequy12@gmail.com">nhan.lequy12@gmail.com</a> · <a href="https://www.linkedin.com/in/nhanlequy/">LinkedIn</a> · <a href="https://github.com/nhanlequy12">GitHub</a>
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:d97757,50:8f3f22,100:1b1917&height=110&section=footer" width="100%" alt="" />
