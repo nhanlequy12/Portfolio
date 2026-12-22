@@ -17,40 +17,26 @@ export const PROFILE = {
 };
 
 
-export const EDUCATION = {
-  school: "University of Information Technology, VNUHCM",
-  degree: "Bachelor of Computer Science",
-  major: "Computer Science",
-  period: "08/2022 – 11/2026",
-  status: "Graduated",
-  gpa: "3.2 / 4.0",
-  toeic: "820",
-};
-
-// milestones for the timeline at the top of Experience, in the order shown; `current` marks the ongoing one
+// milestones of the timeline in About, in the order shown; `current` marks the ongoing one, which is open at first
 export const JOURNEY = [
-  { date: "2022", title: "UIT · VNUHCM", text: "Started B.Sc. Computer Science" },
-  { date: "2025", title: "NVIDIA Certificate", text: "Applications of AI for Anomaly Detection" },
-  { date: "08/2025 – 02/2026", title: "Bosch Global Software", text: "Software Engineering Intern · AOSP / VHAL" },
-  { date: "26/11/2026", title: "Graduated", text: "B.Sc. Computer Science, UIT · VNUHCM" },
-  { date: "26/10/2026 – now", title: "LetranLaw", text: "AI Engineer", current: true },
-];
-
-export const EXPERIENCE = [
   {
-    company: "LetranLaw",
-    role: "AI Engineer",
-    period: "10/2026 – Present",
-    bullets: [
-      "Building an internal AI executive assistant on Microsoft Teams that turns one message into emails, tasks, meetings and plans (see Projects).",
-    ],
-    tags: ["LLM Agents", "MCP", "Azure Bot Service", "Microsoft 365"],
+    date: "2022", title: "UIT · VNUHCM",
+    heading: "University of Information Technology, VNUHCM",
+    role: "Bachelor of Computer Science · 08/2022 – 11/2026",
+    bullets: ["Two of my course projects are on the television below: virtual try-on (channel 2) and network anomaly detection (channel 4)."],
+    tags: ["Computer Science"],
   },
   {
-    company: "Bosch Global Software Technologies",
-    role: "Software Engineering Intern",
-    period: "08/2025 – 02/2026",
-    location: "Ho Chi Minh City",
+    date: "2025", title: "NVIDIA Certificate",
+    heading: "Applications of AI for Anomaly Detection",
+    role: "Certification · NVIDIA · 2025",
+    bullets: ["The same subject as my network anomaly detection project: see channel 4 below."],
+    tags: ["Anomaly Detection"],
+  },
+  {
+    date: "08/2025 – 02/2026", title: "Bosch",
+    heading: "Bosch Global Software Technologies",
+    role: "Software Engineering Intern · 08/2025 – 02/2026 · Ho Chi Minh City",
     bullets: [
       "Navigated Linux-based environments using Vim and CLI tools, adhering to standard Git workflows for code integration and peer reviews.",
       "Collaborated within an Agile/Kanban framework, efficiently managing task progress and actively participating in team syncs.",
@@ -58,20 +44,34 @@ export const EXPERIENCE = [
     ],
     tags: ["Linux", "Git", "AOSP", "Agile / Kanban"],
   },
+  {
+    date: "26/11/2026", title: "Graduated",
+    heading: "B.Sc. Computer Science",
+    role: "University of Information Technology, VNUHCM · 26/11/2026",
+    bullets: ["Finished the degree one month after joining LetranLaw."],
+    tags: ["GPA 3.2 / 4.0", "TOEIC 820"],
+  },
+  {
+    date: "26/10/2026 – now", title: "LetranLaw", current: true,
+    heading: "LetranLaw",
+    role: "AI Engineer · 10/2026 – Present",
+    bullets: ["Building an internal AI executive assistant on Microsoft Teams that turns one message into emails, tasks, meetings and plans: see channel 1 below."],
+    tags: ["LLM Agents", "MCP", "Azure Bot Service", "Microsoft 365"],
+  },
 ];
 
+// every project is a channel of the television; its clip and poster are src/assets/products/<id>.mp4 / .webp
 export const PROJECTS = [
   {
     id: "teams-agent",
-    featured: true,
     title: "Internal AI Executive Assistant on Microsoft Teams",
     short: "Teams AI Assistant", // label on the skill map
     kind: "Internal company project",
     period: "10/2026 – Present",
     summary:
       "An AI agent living inside Microsoft Teams that acts as an executive assistant for a leadership team: one natural-language message sends Outlook emails, assigns tasks, schedules meetings, posts Teams messages and drafts plans from SharePoint documents.",
-    pipeline: ["Teams", "Azure Bot Service", "MCP server", "Claude Code session"],
-    metric: { value: "40%", label: "less time drafting plans" },
+    facts: ["40% less time drafting plans"],
+    clip: "A message travels from Teams through the bot to Claude, is approved, and becomes an email, a meeting and a plan",
     bullets: [
       "Designed and built the agent on Azure Bot Service with Microsoft Entra ID authentication.",
       "Architected the message pipeline (Teams → Azure Bot Service → MCP server → Claude Code) so the agent can run multi-step tasks per conversation.",
@@ -80,7 +80,7 @@ export const PROJECTS = [
       "Applied access controls so only authorized users can trigger the agent's actions.",
     ],
     tags: ["Azure Bot Service", "Microsoft Entra ID", "MCP", "Claude Code", "Microsoft 365", "LLM Agents"],
-    link: null,
+    note: "Internal project, source is private.",
   },
   {
     id: "tryon",
@@ -90,19 +90,15 @@ export const PROJECTS = [
     period: "05/2026 – 06/2026",
     summary:
       "A generative AI web platform that lets users visualize themselves wearing custom outfits. Refactored an academic research framework (StableVITON + Latent Diffusion) into a fully automated, end-to-end pipeline.",
-    metrics: [
-      { value: "−0.026", label: "LPIPS" },
-      { value: "−47.27", label: "FID" },
-      { value: "−0.020", label: "KID" },
-    ],
-    metricNote: "vs. StableVITON baseline",
+    facts: ["LPIPS −0.026", "FID −47.27", "KID −0.020", "vs. StableVITON baseline"],
+    clip: "A bead portrait trying on three jackets, each one forming out of noise",
     bullets: [
       "Integrated SAM and DINO for precise foreground segmentation, preserving hands, arms and accessories without distortion.",
       "Outperformed the StableVITON baseline across every evaluation metric through custom pipeline optimizations.",
       "Built and deployed an interactive web app where users upload a photo and see garments in real time.",
     ],
     tags: ["StableVITON", "Latent Diffusion", "SAM", "DINO", "PyTorch"],
-    link: "https://github.com/nhanlequy12",
+    action: { label: "View on GitHub", href: "https://github.com/nhanlequy12" },
   },
   {
     id: "rag-quiz",
@@ -112,6 +108,7 @@ export const PROJECTS = [
     period: "04/2026 – 06/2026",
     summary:
       "Chat with unstructured PDF documents through an end-to-end Retrieval-Augmented Generation pipeline, then turn them into context-aware quizzes automatically.",
+    clip: "A PDF is cut into chunks, a question finds the nearest ones, and they come back as a quiz",
     bullets: [
       "Engineered the RAG pipeline with FastAPI and Pinecone for high-accuracy semantic search and multi-turn Q&A.",
       "Built ingestion workflows with OCR for scanned documents, optimized chunking and OpenAI / Gemini embeddings.",
@@ -119,7 +116,7 @@ export const PROJECTS = [
       "Shipped a responsive React frontend with JWT and OAuth2 authentication.",
     ],
     tags: ["RAG", "FastAPI", "Pinecone", "LangChain", "OCR", "React"],
-    link: "https://github.com/NahwngLe/Infobot",
+    repo: "https://github.com/NahwngLe/Infobot",
   },
   {
     id: "anomaly",
@@ -129,17 +126,18 @@ export const PROJECTS = [
     period: "03/2026 – 04/2026",
     summary:
       "An end-to-end machine learning pipeline that detects network anomalies on the CICIDS2017 benchmark, with the full model lifecycle tracked and deployed.",
+    clip: "Network traffic running past, with an attack boxed in red as an anomaly",
     bullets: [
       "Built the pipeline with Scikit-learn, including advanced feature selection and handling of severe class imbalance.",
       "Managed the model lifecycle with MLflow for reproducible experiment tracking and scalable deployment.",
       "Packaged and deployed the model API with Docker and FastAPI.",
     ],
     tags: ["Scikit-learn", "MLflow", "Docker", "FastAPI", "CICIDS2017"],
-    link: "https://github.com/NahwngLe/mlflow-network-anomaly-cicids2017",
+    repo: "https://github.com/NahwngLe/mlflow-network-anomaly-cicids2017",
   },
 ];
 
-// personal products; the clip and its poster are src/assets/products/<id>.mp4 / .webp
+// my own apps: the channels after the projects
 export const PRODUCTS = [
   {
     id: "ccna",
@@ -187,29 +185,26 @@ export const PRODUCTS = [
     facts: ["On-device OCR", "No API key"],
     stack: "Manifest V3 · Tesseract.js · OpenCV.js · PDF.js",
     clip: "A webtoon scrolling under a frame that translates its speech bubbles",
+    note: "Source is private for now.",
   },
 ];
 
 export const SKILLS = [
-  { group: "Languages", span: 2, items: ["Python", "JavaScript", "TypeScript", "C++"] },
+  { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "C++"] },
   {
-    group: "AI Agent", span: 4,
+    group: "AI Agent",
     items: ["LLM Agents", "Model Context Protocol (MCP)", "Claude Code", "Prompt Engineering", "Tool / Function Calling"],
   },
-  { group: "AI / ML", span: 3, items: ["PyTorch", "LangChain", "LangGraph", "Pandas", "NumPy", "Scikit-learn"] },
+  { group: "AI / ML", items: ["PyTorch", "LangChain", "LangGraph", "Pandas", "NumPy", "Scikit-learn"] },
   {
-    group: "Microsoft Ecosystem", span: 3,
+    group: "Microsoft Ecosystem",
     items: ["Azure Bot Service", "Microsoft Teams", "Microsoft Entra ID", "Microsoft 365 (Outlook, SharePoint)", "Microsoft Graph API"],
   },
   {
-    group: "Web & Apps", span: 4,
+    group: "Web & Apps",
     items: ["React", "Astro", "Node.js", "Tailwind CSS", "WebSocket", "Canvas", "PWA", "Tauri", "Chrome Extensions (MV3)"],
   },
-  { group: "Databases", span: 2, items: ["PostgreSQL", "MSSQL", "MongoDB", "Pinecone", "Firebase"] },
-  { group: "Backend & MLOps", span: 4, items: ["FastAPI", "Docker", "MLflow", "Prometheus", "Grafana", "Loki"] },
-  { group: "Tools", span: 2, items: ["Git", "GitHub", "GitHub Actions", "Playwright", "DVC"] },
-];
-
-export const CERTIFICATIONS = [
-  { title: "Applications of AI for Anomaly Detection", issuer: "NVIDIA", year: "2025" },
+  { group: "Databases", items: ["PostgreSQL", "MSSQL", "MongoDB", "Pinecone", "Firebase"] },
+  { group: "Backend & MLOps", items: ["FastAPI", "Docker", "MLflow", "Prometheus", "Grafana", "Loki"] },
+  { group: "Tools", items: ["Git", "GitHub", "GitHub Actions", "Playwright", "DVC"] },
 ];

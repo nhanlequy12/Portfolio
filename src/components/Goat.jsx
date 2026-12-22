@@ -12,7 +12,7 @@ import { buildGoat, GOAT_FRAMES, GOAT_W } from "./goatSprite";
  * (one rAF loop) while it walks or jumps, and timers otherwise.
  */
 const RUN = ["run0", "run1", "run2", "run1"];
-const PLATFORMS = "h1, h2, h3, p, .tag, .btn, .journey__title, .journey__date, .xp__role";
+const PLATFORMS = "h1, h2, h3, p, .tag, .btn, .journey__title, .skill__items li";
 const BOXY = ".tag, .btn"; // stand on the pill, not on the text inside it
 const NAV_H = 72;
 const buddyRoom = () => (window.innerWidth <= 600 ? [90, 130] : [170, 230]); // the bottom-right corner is the buddy's: width, height
@@ -36,7 +36,7 @@ function findPlatforms(minW) {
   const vh = window.innerHeight, vw = window.innerWidth, sy = window.scrollY, [roomW, roomH] = buddyRoom(), out = [];
   // text that is still sliding or fading in would be measured in the wrong place: skip it until it settles
   const moving = document.getAnimations()
-    .filter((a) => a.playState === "running" && a.effect?.getTiming().iterations !== Infinity)
+    .filter((a) => a.playState === "running" && a.effect?.getTiming().iterations !== Infinity && !/color/.test(a.transitionProperty)) // a colour change moves nothing
     .map((a) => a.effect.target)
     .filter((t) => t && !t.closest(".goat"));
   const add = (left, right, top, extra) => {
@@ -162,7 +162,7 @@ export default function Goat() {
         later(next, rand(300, 900));
       });
     };
-    const jumpTo = (p, tx) => {
+    const jumpTo = (p, tx, after) => {
       const x0 = x, y0 = y, y1 = p.top;
       const dist = Math.hypot(tx - x0, y1 - y0);
       const peak = Math.min(y0, y1) - (26 + Math.min(70, dist * 0.18));
@@ -174,8 +174,9 @@ export default function Goat() {
         const u = 1 - t;
         x = u * u * x0 + 2 * u * t * ((x0 + tx) / 2) + t * t * tx;
         y = u * u * y0 + 2 * u * t * cy + t * t * y1;
-      }, () => land(p));
+      }, () => land(p, after));
     };
+    const rest = () => later(() => graze(rand(3000, 5000)), 300); // it was put there on purpose: stay a while
     const land = (p, after = () => later(next, rand(350, 900))) => {
       flying = false;
       plat = p;
@@ -188,7 +189,6 @@ export default function Goat() {
     const drop = () => {
       const cands = findPlatforms(gw * 0.6);
       const below = cands.filter((p) => x > p.left && x < p.right && p.top >= y - 8).sort((a, b) => a.top - b.top)[0];
-      const rest = () => later(() => graze(rand(3000, 5000)), 300); // it was put there on purpose: stay a while
       if (!below) {
         if (!cands.length) return later(leapIn, 500);
         const p = cands.reduce((a, b) => (Math.hypot((b.left + b.right) / 2 - x, b.top - y) < Math.hypot((a.left + a.right) / 2 - x, a.top - y) ? b : a));
@@ -260,6 +260,15 @@ export default function Goat() {
       jumpTo(plat || { left: x - 1, right: x + 1, top: y }, x);
     };
     api.current = { hop, dragged: false };
+    // a stop on the journey was picked: leap onto its name
+    const onGo = ({ detail: el }) => {
+      if (drag) return;
+      const box = el.getBoundingClientRect(), cx = box.left + box.width / 2, top = box.top + window.scrollY;
+      const p = findPlatforms(20).find((p) => p.left < cx && p.right > cx && Math.abs(p.top - top) < 14);
+      if (!p) return;
+      stop();
+      jumpTo(p, cx, rest);
+    };
 
     const onDown = (e) => {
       api.current.dragged = false;
@@ -357,6 +366,7 @@ export default function Goat() {
     else {
       timer = setTimeout(leapIn, 1400); // after the hero has risen in
       window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("goat:go", onGo);
     }
     window.addEventListener("resize", onResize, { passive: true });
     return () => {
@@ -368,6 +378,7 @@ export default function Goat() {
       body.removeEventListener("pointerup", onUp);
       body.removeEventListener("pointercancel", onUp);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("goat:go", onGo);
       window.removeEventListener("resize", onResize);
     };
   }, [frames]);

@@ -3,9 +3,7 @@ import { SunIcon, MoonIcon } from "./ui";
 
 const LINKS = [
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "products", label: "Products" },
   { id: "skills", label: "Skills" },
 ];
 

@@ -23,18 +23,16 @@
 
 My personal site: who I am, what I've shipped and how to reach me. It mirrors my CV, so recruiters can read it in a minute and engineers can click straight into the projects.
 
-The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no CSS framework, only two runtime dependencies (`react`, `react-dom`).
+The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no CSS framework, three runtime dependencies (`react`, `react-dom`, and `three` for the television, fetched only when it is needed).
 
 ## 🧭 What's on the page
 
 | Section | Content |
 |---|---|
 | **Hero** | One-line pitch, focus areas (diffusion models · RAG · LLM agents · MLOps) and a contact card |
-| **About** | Short background: CS graduate of UIT (VNUHCM), AI Engineer at LetranLaw, what kind of AI work I like |
-| **Experience** | A journey timeline (UIT → NVIDIA certificate → Bosch → graduation → LetranLaw), then AI Engineer at LetranLaw and Software Engineering Intern at Bosch Global Software Technologies |
-| **Projects** | AI assistant on Microsoft Teams, Virtual Try-On with diffusion, RAG & quiz platform, network anomaly detection with MLflow |
-| **Products** | Five personal projects as the channels of a 3D vintage television: [CCNA Bits](https://nhanlequy12.github.io/CCNA_Web/), [Nihao Study](https://nhanlequy12.github.io/NihaoStudy/), [Mèo Xu](https://github.com/nhanlequy12/meowmeow), [Agent Office](https://github.com/nhanlequy12/AgeCo) and Kính Dịch |
-| **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, web & apps, databases, backend & MLOps, tools |
+| **About** | Who I am in two paragraphs, then a journey timeline (UIT → NVIDIA certificate → Bosch → graduation → LetranLaw). Pick a stop and its story opens underneath while the bead goat leaps onto it |
+| **Projects** | Nine projects on one 3D vintage television. Channels 1–4 are work and school: AI assistant on Microsoft Teams, Virtual Try-On with diffusion, RAG & quiz platform, network anomaly detection. Channels 5–9 are my own apps: [CCNA Bits](https://nhanlequy12.github.io/CCNA_Web/), [Nihao Study](https://nhanlequy12.github.io/NihaoStudy/), [Mèo Xu](https://github.com/nhanlequy12/meowmeow), [Agent Office](https://github.com/nhanlequy12/AgeCo) and Kính Dịch |
+| **Skills** | The 3D skill map next to a grouped list: languages, AI agents, AI/ML, Microsoft ecosystem, web & apps, databases, backend & MLOps, tools |
 | **Contact** | Email, LinkedIn, GitHub, Facebook |
 | **Rate this site** | Floating star button. Only 5 stars are accepted; anything lower gets a joke. It shows how many people gave 5 stars. Votes are a public counter on [Abacus](https://github.com/JasonLovesDoggo/abacus), one per device and network (a hash of the IP address, screen size, CPU cores and platform, so a private window does not count twice) |
 
@@ -54,7 +52,7 @@ Warm editorial look: off-white paper, near-black ink and one terracotta accent, 
 - **Contrast-checked colors:** the bright orange is only used for fills, frames and dots; text uses the darker terracotta (5.1:1 on paper)
 - **Accessible by default:** skip-to-content link, visible focus rings, `prefers-reduced-motion` respected
 - **Light on JS:** scroll reveals and active-nav highlighting use `IntersectionObserver`, no animation library
-- **Clips that wait:** product videos download and play only while the television is on screen, can be paused, and start paused with `prefers-reduced-motion`
+- **Clips that wait:** project clips download and play only while the television is on screen, can be paused, and start paused with `prefers-reduced-motion`
 - **Responsive:** fluid spacing with `clamp()`, tuned for phones up to wide desktops
 
 ## 🧸 Bead buddy
@@ -93,6 +91,7 @@ I was born in the Year of the Goat, so a bead goat (same beads, same outline as 
 - **Moves by itself:** trots along a line, leaps in an arc to a nearby one, lands with a little squash, and stops to graze now and then.
 - **Follows the scroll:** it scrolls along with the line it stands on. Once that line drifts out of the middle band of the screen (above 20% or below 80% of the height), it jumps back towards the middle, scrolling down or up.
 - **Drag it:** pick it up with the mouse or a finger and drop it anywhere. It falls onto the line underneath, or leaps to the nearest one, and grazes there for a while.
+- **Journey:** pick a stop on the timeline and it leaps onto that name.
 - **End of the page:** it hops onto the footer next to the buddy, who introduces it. Click it for a "Baa!".
 - **Light:** the frames are drawn in code (`goatSprite.js`) and rendered once at 3 CSS px per bead (2 on phones). It sits in page coordinates, so standing still costs nothing while you scroll; one `requestAnimationFrame` loop runs only while it walks, jumps or falls. With `prefers-reduced-motion` it sits still at the end of the hero title.
 
@@ -106,15 +105,16 @@ A few seconds after the page opens, the hero photo turns into about 11,000 beads
 
 ## 📺 Television
 
-The personal projects play on a walnut television from the sixties, one channel each.
+Every project plays on a walnut television from the sixties, one channel each.
 
 - **Controls:** click the big dial for the next channel and the small one to pause, or use the buttons and the channel list next to it. Between channels there is snow, a rolling picture and a green "CH 2". Drag the set to look at it from the side; a vertical swipe still scrolls the page.
 - **How:** [three.js](https://threejs.org), with no model or texture files. `tv3dEngine.js` builds the cabinet, knobs, antenna and legs from code and paints the wood grain on a canvas. The picture is the project's clip on a curved tube, drawn by a small shader that adds scanlines and colour fringing.
+- **Home-made programmes:** the four work and school projects have no footage, so each got a short animation drawn in code (`tools/tv-shows.html`) and recorded as a clip. On channel 2 the bead buddy tries on jackets.
 - **Light:** three.js (~156 KB gzipped) is fetched only when you scroll near the section, and the set is drawn only while it is on screen. If it cannot load, or there is no WebGL, the plain clip is shown. With `prefers-reduced-motion` the clip starts paused and channels change without snow.
 
 ## 🌌 Skill map
 
-The Skills section opens with a 3D map: skills on a ring, projects on a smaller ring inside. It condenses out of noise like a diffusion model, then works like a RAG lookup: pick a skill and beams travel to the projects that used it.
+The Skills section has a 3D map beside the skill list: skills on a ring, projects on a smaller ring inside. It condenses out of noise like a diffusion model, then works like a RAG lookup: pick a skill and beams travel to the projects that used it.
 
 - **Links come from the content:** `skillMapEngine.js` looks for each skill in the project texts in `data.js`. Edit a project there and the map follows; a skill no project mentions is shown as part of its group.
 - **Controls:** hover a dot for its name, click or tap to look it up, drag to turn the map, pause the tour with the button. A vertical swipe still scrolls the page.
@@ -127,11 +127,12 @@ src/
 ├── data.js            ← single source of truth: profile, experience, projects, skills
 ├── App.jsx            ← page layout
 ├── index.css          ← design tokens + all styles
-├── assets/products/   ← one muted .mp4 and .webp poster per product, named by its id in data.js
+├── assets/products/   ← one muted .mp4 and .webp poster per project, named by its id in data.js
 └── components/
     ├── Navbar.jsx     Hero.jsx      About.jsx
-    ├── Experience.jsx Projects.jsx  Skills.jsx
-    ├── Products.jsx   Contact.jsx   Footer.jsx
+    ├── Skills.jsx     Contact.jsx   Footer.jsx
+    ├── Journey.jsx    ← the timeline in About: pick a stop, the goat jumps there
+    ├── Work.jsx       ← every project: channel list, programme details, the television
     ├── Rating.jsx     ← "Rate this site" button and star panel
     ├── Buddy.jsx      ← bead buddy: scroll / click behaviour, speech bubble
     ├── beadSprite.js  ← bead grid, poses and the canvas bead renderer

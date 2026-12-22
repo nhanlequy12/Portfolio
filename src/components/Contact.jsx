@@ -10,7 +10,7 @@ export default function Contact() {
           </h2>
           <p className="contact__sub">
             Open to AI / ML engineering roles, research collaborations and interesting side projects.
-            The fastest way to reach me is email.
+            I'm based in {PROFILE.location}, and the fastest way to reach me is email.
           </p>
           <CopyEmail email={PROFILE.email} className="contact__email" />
           <p className="contact__hint">Click the address to copy it</p>

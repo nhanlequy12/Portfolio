@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { CHANNELS, useClip } from "./tvParts";
 
-const FONTS = ["600 78px 'DM Sans'", "italic 500 104px Fraunces", "700 58px 'JetBrains Mono'"];
+const FONTS = ["600 70px 'DM Sans'", "italic 500 104px Fraunces", "700 58px 'JetBrains Mono'"];
 
 /* The 3D television. Its engine (three.js, ~156 KB) is fetched when the set is about a screen away. */
 export default function Tv3d({ channel, playing, onNext, onToggle }) {

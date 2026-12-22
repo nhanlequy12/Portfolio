@@ -90,8 +90,8 @@ export const MoonIcon = ({ className }) => (
   </svg>
 );
 
-export function Tag({ children, orange = false, style }) {
-  return <span className={`tag ${orange ? "tag--orange" : ""}`.trim()} style={style}>{children}</span>;
+export function Tag({ children }) {
+  return <span className="tag">{children}</span>;
 }
 
 export function Button({ href, variant = "primary", children, className = "", ...rest }) {

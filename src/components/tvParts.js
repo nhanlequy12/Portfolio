@@ -1,10 +1,10 @@
 /* Parts of the television: its channels, the clip player and the walnut. */
 import { useEffect } from "react";
-import { PRODUCTS } from "../data";
+import { PROJECTS, PRODUCTS } from "../data";
 
 const media = import.meta.glob("../assets/products/*", { eager: true, import: "default" });
 const asset = (id, ext) => media[`../assets/products/${id}.${ext}`];
-export const CHANNELS = PRODUCTS.map((p) => ({ ...p, clipSrc: asset(p.id, "mp4"), poster: asset(p.id, "webp") }));
+export const CHANNELS = [...PROJECTS, ...PRODUCTS].map((p) => ({ ...p, clipSrc: asset(p.id, "mp4"), poster: asset(p.id, "webp") }));
 
 /* Plays the <video> only while it is on screen and wanted; a new `src` starts it again. */
 export function useClip(ref, src, playing) {

@@ -96,7 +96,7 @@ const drawDial = (g) => {
       g.fillRect(-2, -226, 4, i % 3 ? 16 : 28);
     } else {
       g.fillStyle = "#f6e8cd";
-      g.font = "600 78px 'DM Sans', sans-serif";
+      g.font = "600 70px 'DM Sans', sans-serif";
       g.translate(0, -192);
       g.rotate((-i / (CHANNELS.length * 6)) * Math.PI * 2); // upright all the way round
       g.fillText(i / 6 + 1, 0, 0);
@@ -346,7 +346,7 @@ export function startTv(canvas, video, { channel, playing, still, onNext, onTogg
     g.textAlign = "right";
     g.lineWidth = 12;
     g.strokeStyle = "rgba(0,20,8,.85)";
-    [[`CH ${channel + 1}`, 118], [CHANNELS[channel].title.toUpperCase(), 190]].forEach(([text, y]) => {
+    [[`CH ${channel + 1}`, 118], [(CHANNELS[channel].short ?? CHANNELS[channel].title).toUpperCase(), 190]].forEach(([text, y]) => {
       g.strokeText(text, 942, y);
       g.fillStyle = "#7dff9b";
       g.fillText(text, 942, y);
@@ -386,7 +386,7 @@ export function startTv(canvas, video, { channel, playing, still, onNext, onTogg
     const light = u.power.value * (1 - u.snow.value * 0.4);
     beam.color.copy(tint);
     beam.intensity = 1.5 * light;
-    glow.color.copy(tint).multiplyScalar(document.documentElement.dataset.theme === "dark" ? 0.2 * light : 0);
+    glow.color.copy(tint).multiplyScalar(canvas.closest(".theme-dark, [data-theme=dark]") ? 0.2 * light : 0);
     lamp.emissiveIntensity = playing ? 2.6 : 0;
     renderer.render(scene, camera);
     const settling = Math.abs(turn - dial.rotation.z) + Math.abs(smallTurn - small.rotation.z) + Math.abs(aim.yaw - look.yaw) + Math.abs(aim.pitch - look.pitch) > 0.002;

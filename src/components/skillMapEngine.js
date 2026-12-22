@@ -26,7 +26,7 @@ const SPELLED = { Python: "(?:Python|PyTorch|FastAPI|Scikit-learn)", "Model Cont
 export function buildGraph() {
   const works = [...PROJECTS, ...PRODUCTS].map((p) => ({
     kind: "work", label: p.short ?? p.title, main: PROJECTS.includes(p),
-    text: [p.title, p.summary, p.stack, ...(p.bullets ?? []), ...(p.tags ?? []), ...(p.pipeline ?? [])].join(" · "),
+    text: [p.title, p.summary, p.stack, ...(p.bullets ?? []), ...(p.tags ?? [])].join(" · "),
     links: [],
   }));
   // skills go round the ring group by group, with a gap of two places between groups
