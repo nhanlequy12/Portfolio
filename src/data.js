@@ -135,8 +135,59 @@ export const PROJECTS = [
   },
 ];
 
+// personal products; the clip and its poster are src/assets/products/<id>.mp4 / .webp
+export const PRODUCTS = [
+  {
+    id: "ccna",
+    title: "CCNA Bits",
+    summary: "A free course for the Cisco CCNA 200-301 v2.0 exam that runs offline in the browser. You wire up networks in a 2D lab, type real IOS commands and watch packets change hop by hop.",
+    facts: ["35 lessons", "18 cabling labs", "241 exam questions"],
+    stack: "Astro · React · TypeScript · Tailwind CSS",
+    clip: "CCNA Bits home page with packets moving across a network",
+    action: { label: "Open the app", href: "https://nhanlequy12.github.io/CCNA_Web/" },
+    repo: "https://github.com/nhanlequy12/CCNA_Web",
+  },
+  {
+    id: "nihao",
+    title: "Nihao Study",
+    summary: "Mandarin for Vietnamese speakers, from zero to HSK 6. It covers stroke-by-stroke handwriting, speaking practice, spaced repetition and mock exams in the official format, with no account needed.",
+    facts: ["279 lessons", "5,000 words", "HSK 1–6 mock exams"],
+    stack: "JavaScript · Web Speech API · Hanzi Writer · PWA",
+    clip: "The characters 你好 being written stroke by stroke",
+    action: { label: "Open the app", href: "https://nhanlequy12.github.io/NihaoStudy/" },
+    repo: "https://github.com/nhanlequy12/NihaoStudy",
+  },
+  {
+    id: "meo-xu",
+    title: "Mèo Xu",
+    summary: "A cozy pixel-art game about running a house full of cats. It ships as a Windows app that updates itself, and friends on the same network can visit each other.",
+    facts: ["80+ real breeds", "17 rooms"],
+    stack: "JavaScript · Canvas · Tauri · Python",
+    clip: "Pixel-art cats walking around a living room",
+    action: { label: "Download for Windows", href: "https://github.com/nhanlequy12/meowmeow/releases" },
+    repo: "https://github.com/nhanlequy12/meowmeow",
+  },
+  {
+    id: "agent-office",
+    title: "Agent Office",
+    summary: "Turns the Claude Code and Codex sessions on your machine into a pixel-art office. Every agent gets a desk, so you can see who is working, who is stuck and who needs your approval.",
+    facts: ["~95 fps with 50 agents", "Runs locally"],
+    stack: "Node.js · WebSocket · Canvas · Playwright",
+    clip: "Pixel-art office where AI agents walk between desks",
+    repo: "https://github.com/nhanlequy12/AgeCo",
+  },
+  {
+    id: "kinh-dich",
+    title: "Kính Dịch",
+    summary: "A Chrome and Edge extension that translates comics, novels and PDFs in place. Put a frame on the page and the text inside turns Vietnamese, speech bubbles included. Images never leave the browser.",
+    facts: ["On-device OCR", "No API key"],
+    stack: "Manifest V3 · Tesseract.js · OpenCV.js · PDF.js",
+    clip: "A webtoon scrolling under a frame that translates its speech bubbles",
+  },
+];
+
 export const SKILLS = [
-  { group: "Languages", span: 2, items: ["Python", "JavaScript", "C++"] },
+  { group: "Languages", span: 2, items: ["Python", "JavaScript", "TypeScript", "C++"] },
   {
     group: "AI Agent", span: 4,
     items: ["LLM Agents", "Model Context Protocol (MCP)", "Claude Code", "Prompt Engineering", "Tool / Function Calling"],
@@ -146,9 +197,13 @@ export const SKILLS = [
     group: "Microsoft Ecosystem", span: 3,
     items: ["Azure Bot Service", "Microsoft Teams", "Microsoft Entra ID", "Microsoft 365 (Outlook, SharePoint)", "Microsoft Graph API"],
   },
-  { group: "Backend & MLOps", span: 2, items: ["FastAPI", "Docker", "MLflow", "Prometheus", "Grafana", "Loki"] },
+  {
+    group: "Web & Apps", span: 4,
+    items: ["React", "Astro", "Node.js", "Tailwind CSS", "WebSocket", "Canvas", "PWA", "Tauri", "Chrome Extensions (MV3)"],
+  },
   { group: "Databases", span: 2, items: ["PostgreSQL", "MSSQL", "MongoDB", "Pinecone", "Firebase"] },
-  { group: "Tools", span: 2, items: ["Git", "GitHub", "DVC"] },
+  { group: "Backend & MLOps", span: 4, items: ["FastAPI", "Docker", "MLflow", "Prometheus", "Grafana", "Loki"] },
+  { group: "Tools", span: 2, items: ["Git", "GitHub", "GitHub Actions", "Playwright", "DVC"] },
 ];
 
 export const CERTIFICATIONS = [

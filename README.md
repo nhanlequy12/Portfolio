@@ -33,7 +33,8 @@ The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no
 | **About** | Short background: CS graduate of UIT (VNUHCM), AI Engineer at LetranLaw, what kind of AI work I like |
 | **Experience** | A journey timeline (UIT → NVIDIA certificate → Bosch → graduation → LetranLaw), then AI Engineer at LetranLaw and Software Engineering Intern at Bosch Global Software Technologies |
 | **Projects** | AI assistant on Microsoft Teams, Virtual Try-On with diffusion, RAG & quiz platform, network anomaly detection with MLflow |
-| **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, backend & MLOps, databases, tools |
+| **Products** | Five personal projects with short clips: [CCNA Bits](https://nhanlequy12.github.io/CCNA_Web/), [Nihao Study](https://nhanlequy12.github.io/NihaoStudy/), [Mèo Xu](https://github.com/nhanlequy12/meowmeow), [Agent Office](https://github.com/nhanlequy12/AgeCo) and Kính Dịch |
+| **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, web & apps, databases, backend & MLOps, tools |
 | **Contact** | Email, LinkedIn, GitHub, Facebook |
 
 ## 🎨 Design
@@ -52,6 +53,7 @@ Warm editorial look: off-white paper, near-black ink and one terracotta accent, 
 - **Contrast-checked colors:** the bright orange is only used for fills, frames and dots; text uses the darker terracotta (5.1:1 on paper)
 - **Accessible by default:** skip-to-content link, visible focus rings, `prefers-reduced-motion` respected
 - **Light on JS:** scroll reveals and active-nav highlighting use `IntersectionObserver`, no animation library
+- **Clips that wait:** product videos download and play only while on screen, have a pause button, and start paused with `prefers-reduced-motion`
 - **Responsive:** fluid spacing with `clamp()`, tuned for phones up to wide desktops
 
 ## 🧸 Bead buddy
@@ -100,10 +102,11 @@ src/
 ├── data.js            ← single source of truth: profile, experience, projects, skills
 ├── App.jsx            ← page layout
 ├── index.css          ← design tokens + all styles
+├── assets/products/   ← one muted .mp4 and .webp poster per product, named by its id in data.js
 └── components/
     ├── Navbar.jsx     Hero.jsx      About.jsx
     ├── Experience.jsx Projects.jsx  Skills.jsx
-    ├── Contact.jsx    Footer.jsx
+    ├── Products.jsx   Contact.jsx   Footer.jsx
     ├── Buddy.jsx      ← bead buddy: scroll / click behaviour, speech bubble
     ├── beadSprite.js  ← bead grid, poses and the canvas bead renderer
     ├── Goat.jsx       ← bead goat: walking, jumping and dragging on the page's text

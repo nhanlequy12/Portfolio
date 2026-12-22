@@ -11,6 +11,7 @@ const SECTION_LINES = {
   about: "I studied CS at UIT and now build AI at LetranLaw.",
   experience: "From UIT to Bosch to LetranLaw: that's my journey so far.",
   projects: "Tap “View details” on a card to see how it was built.",
+  products: "I made these on my own. Open one and try it!",
   skills: "These are the tools I reach for every day.",
   contact: "Click my email to copy it. I'd love to hear from you!",
 };

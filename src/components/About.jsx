@@ -85,6 +85,7 @@ export default function About() {
 
             <ul className="now">
               <li>Currently building LLM agents with MCP and Claude Code.</li>
+              <li>Shipping my own apps, from a CCNA course to a cat game. See <a href="#products">Products</a>.</li>
               <li>Exploring diffusion models and segmentation for generative pipelines.</li>
               <li>Open to AI / ML engineering roles and research collaborations.</li>
             </ul>

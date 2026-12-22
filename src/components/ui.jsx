@@ -126,6 +126,14 @@ export const ArrowIcon = () => (
   </svg>
 );
 
+export const PlayIcon = () => (
+  <svg {...stroke}><path d="M8 5v14l11-7z" /></svg>
+);
+
+export const PauseIcon = () => (
+  <svg {...stroke}><path d="M9 5v14M15 5v14" /></svg>
+);
+
 export const ArrowUpIcon = () => (
   <svg {...stroke}>
     <path d="M12 19V5" />
