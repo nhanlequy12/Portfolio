@@ -36,6 +36,7 @@ The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no
 | **Products** | Five personal projects with short clips: [CCNA Bits](https://nhanlequy12.github.io/CCNA_Web/), [Nihao Study](https://nhanlequy12.github.io/NihaoStudy/), [Mèo Xu](https://github.com/nhanlequy12/meowmeow), [Agent Office](https://github.com/nhanlequy12/AgeCo) and Kính Dịch |
 | **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, web & apps, databases, backend & MLOps, tools |
 | **Contact** | Email, LinkedIn, GitHub, Facebook |
+| **Rate this site** | Floating button with 1–5 stars. Votes are anonymous public counters on [Abacus](https://github.com/JasonLovesDoggo/abacus), one per browser |
 
 ## 🎨 Design
 
@@ -107,6 +108,7 @@ src/
     ├── Navbar.jsx     Hero.jsx      About.jsx
     ├── Experience.jsx Projects.jsx  Skills.jsx
     ├── Products.jsx   Contact.jsx   Footer.jsx
+    ├── Rating.jsx     ← "Rate this site" button and star panel
     ├── Buddy.jsx      ← bead buddy: scroll / click behaviour, speech bubble
     ├── beadSprite.js  ← bead grid, poses and the canvas bead renderer
     ├── Goat.jsx       ← bead goat: walking, jumping and dragging on the page's text

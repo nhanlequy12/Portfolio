@@ -9,6 +9,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Buddy from "./components/Buddy";
 import Goat from "./components/Goat";
+import Rating from "./components/Rating";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
+      <Rating />
       <Footer />
       <Goat />
       <Buddy />
