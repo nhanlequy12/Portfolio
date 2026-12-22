@@ -239,7 +239,8 @@ export default function Goat() {
       return pool[Math.floor(Math.random() * pool.length)];
     };
     function next() {
-      if (!visible(plat)) return leapIn();
+      // off screen, or the line is gone (the TV changed channel and its text with it)
+      if (!visible(plat) || !findPlatforms(gw * 0.6).some((p) => samePlat(p, plat))) return leapIn();
       const r = Math.random();
       if (r < 0.38) {
         const tx = spotOn(plat);
@@ -312,8 +313,9 @@ export default function Goat() {
       }
       clearTimeout(idle);
       // wait for the scroll to settle, then come back into view (or go meet the buddy at the end)
-      idle = setTimeout(() => {
-        if (flying) return;
+      const settleScroll = () => {
+        if (drag) return;
+        if (flying) return void (idle = setTimeout(settleScroll, 120)); // mid-jump: look again once it has landed
         if (atEnd && !arrived) {
           const footer = findPlatforms(gw * 0.8).find((p) => p.footer);
           if (footer) {
@@ -322,11 +324,12 @@ export default function Goat() {
             return jumpTo(footer, footer.right - gw * 0.6);
           }
         }
-        if (!drag && misplaced()) {
+        if (misplaced()) {
           stop();
           leapIn();
         }
-      }, 180);
+      };
+      idle = setTimeout(settleScroll, 180);
     };
     // reduced motion: sit still at the end of the hero title and never move
     const settle = () => {

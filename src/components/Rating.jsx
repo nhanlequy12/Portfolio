@@ -105,7 +105,7 @@ export default function Rating() {
   return (
     <div className="rating">
       <button type="button" className="rating__open" popoverTarget="rating-panel">
-        <StarIcon /> {mine ? `You rated ${mine}/5` : "Rate this site"}
+        <StarIcon /> <span className="rating__label">{mine ? `You rated ${mine}/5` : "Rate this site"}</span>
       </button>
 
       <div id="rating-panel" popover="auto" className="rating__panel" role="dialog" aria-labelledby="rating-title" onToggle={load}>

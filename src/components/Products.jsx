@@ -1,46 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { Reveal, SectionHeader, ArrowIcon, GithubIcon, PlayIcon, PauseIcon } from "./ui";
-import { PRODUCTS } from "../data";
+import { useState } from "react";
+import { Reveal, SectionHeader, ArrowIcon, ChevronIcon, GithubIcon, PlayIcon, PauseIcon } from "./ui";
+import { CHANNELS } from "./tvParts";
+import Tv3d from "./Tv3d";
 
-const media = import.meta.glob("../assets/products/*", { eager: true, import: "default" });
-const asset = (id, ext) => media[`../assets/products/${id}.${ext}`];
-
-/* Muted loop that downloads and plays only while on screen. The button pauses it for good; reduced motion starts paused. */
-function Clip({ id, label }) {
-  const ref = useRef(null);
-  const [wanted, setWanted] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!wanted) {
-      video.pause();
-      return;
-    }
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {}); // autoplay refused (battery saver): the poster stays
-        else video.pause();
-      },
-      { threshold: 0.35 }
-    );
-    obs.observe(video);
-    return () => obs.disconnect();
-  }, [wanted]);
-
+function Programme({ p, active }) {
   return (
-    <div className="product__media">
-      <video ref={ref} src={asset(id, "mp4")} poster={asset(id, "webp")} width="960" height="600" muted loop playsInline preload="none" aria-label={label} />
-      <button type="button" className="product__pause" aria-label={`${wanted ? "Pause" : "Play"} the clip: ${label}`} onClick={() => setWanted((w) => !w)}>
-        {wanted ? <PauseIcon /> : <PlayIcon />}
-      </button>
-    </div>
-  );
-}
-
-function Product({ p, index }) {
-  return (
-    <Reveal as="article" className="product" delay={(index < 2 ? index : index - 2) * 90}>
-      <Clip id={p.id} label={p.clip} />
+    <article className={`programme ${active ? "is-on" : ""}`.trim()} inert={!active}>
       <h3 className="product__title">{p.title}</h3>
       <p className="product__summary">{p.summary}</p>
       <ul className="product__facts">
@@ -63,11 +28,18 @@ function Product({ p, index }) {
           <span className="pcard__note">Source is private for now.</span>
         )}
       </div>
-    </Reveal>
+    </article>
   );
 }
 
 export default function Products() {
+  const [channel, setChannel] = useState(0);
+  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const n = CHANNELS.length;
+  const next = () => setChannel((c) => (c + 1) % n);
+  const prev = () => setChannel((c) => (c + n - 1) % n);
+  const toggle = () => setPlaying((p) => !p);
+
   return (
     <section id="products" className="section">
       <div className="container">
@@ -79,10 +51,32 @@ export default function Products() {
           }
           sub="Two study apps, a cat game, an office for AI agents and a comic translator. Personal projects I design, build and ship; their interfaces are in Vietnamese."
         />
-        <div className="products">
-          {PRODUCTS.map((p, i) => (
-            <Product key={p.id} p={p} index={i} />
-          ))}
+        <div className="tvset">
+          <Reveal className="tvset__stage">
+            <Tv3d channel={channel} playing={playing} onNext={next} onToggle={toggle} />
+          </Reveal>
+          <Reveal className="tvset__keys" delay={120}>
+            <button type="button" onClick={prev} aria-label="Previous channel"><ChevronIcon className="is-back" /></button>
+            <span aria-hidden="true">CH {channel + 1}</span>
+            <button type="button" onClick={next} aria-label="Next channel"><ChevronIcon /></button>
+            <button type="button" onClick={toggle} aria-label={playing ? "Pause the clip" : "Play the clip"}>{playing ? <PauseIcon /> : <PlayIcon />}</button>
+          </Reveal>
+          <Reveal className="tvset__guide" from="right" delay={150}>
+            <div className="programmes" aria-live="polite">
+              {CHANNELS.map((p, i) => (
+                <Programme key={p.id} p={p} active={i === channel} />
+              ))}
+            </div>
+            <ol className="tvset__list" aria-label="Channels">
+              {CHANNELS.map((p, i) => (
+                <li key={p.id}>
+                  <button type="button" aria-pressed={i === channel} onClick={() => setChannel(i)}>
+                    <span>{i + 1}</span> {p.title}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
       </div>
     </section>

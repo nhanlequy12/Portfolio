@@ -33,7 +33,7 @@ The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no
 | **About** | Short background: CS graduate of UIT (VNUHCM), AI Engineer at LetranLaw, what kind of AI work I like |
 | **Experience** | A journey timeline (UIT → NVIDIA certificate → Bosch → graduation → LetranLaw), then AI Engineer at LetranLaw and Software Engineering Intern at Bosch Global Software Technologies |
 | **Projects** | AI assistant on Microsoft Teams, Virtual Try-On with diffusion, RAG & quiz platform, network anomaly detection with MLflow |
-| **Products** | Five personal projects with short clips: [CCNA Bits](https://nhanlequy12.github.io/CCNA_Web/), [Nihao Study](https://nhanlequy12.github.io/NihaoStudy/), [Mèo Xu](https://github.com/nhanlequy12/meowmeow), [Agent Office](https://github.com/nhanlequy12/AgeCo) and Kính Dịch |
+| **Products** | Five personal projects as the channels of a 3D vintage television: [CCNA Bits](https://nhanlequy12.github.io/CCNA_Web/), [Nihao Study](https://nhanlequy12.github.io/NihaoStudy/), [Mèo Xu](https://github.com/nhanlequy12/meowmeow), [Agent Office](https://github.com/nhanlequy12/AgeCo) and Kính Dịch |
 | **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, web & apps, databases, backend & MLOps, tools |
 | **Contact** | Email, LinkedIn, GitHub, Facebook |
 | **Rate this site** | Floating star button. Only 5 stars are accepted; anything lower gets a joke. It shows how many people gave 5 stars. Votes are a public counter on [Abacus](https://github.com/JasonLovesDoggo/abacus), one per device and network (a hash of the IP address, screen size, CPU cores and platform, so a private window does not count twice) |
@@ -54,7 +54,7 @@ Warm editorial look: off-white paper, near-black ink and one terracotta accent, 
 - **Contrast-checked colors:** the bright orange is only used for fills, frames and dots; text uses the darker terracotta (5.1:1 on paper)
 - **Accessible by default:** skip-to-content link, visible focus rings, `prefers-reduced-motion` respected
 - **Light on JS:** scroll reveals and active-nav highlighting use `IntersectionObserver`, no animation library
-- **Clips that wait:** product videos download and play only while on screen, have a pause button, and start paused with `prefers-reduced-motion`
+- **Clips that wait:** product videos download and play only while the television is on screen, can be paused, and start paused with `prefers-reduced-motion`
 - **Responsive:** fluid spacing with `clamp()`, tuned for phones up to wide desktops
 
 ## 🧸 Bead buddy
@@ -104,6 +104,14 @@ A few seconds after the page opens, the hero photo turns into about 11,000 beads
 - **How:** plain WebGL, no library (`beadEngine.js`). The solid goat is blown up from the flat sprite in `goatSprite.js`. The two shapes are built once; the vertex shader then moves every bead, so a frame is a single draw call.
 - **Polite:** it stops when you scroll away, does not start if you already scrolled on, and never runs with `prefers-reduced-motion` or without WebGL. The plain photo stays in those cases.
 
+## 📺 Television
+
+The personal projects play on a walnut television from the sixties, one channel each.
+
+- **Controls:** click the big dial for the next channel and the small one to pause, or use the buttons and the channel list next to it. Between channels there is snow, a rolling picture and a green "CH 2". Drag the set to look at it from the side; a vertical swipe still scrolls the page.
+- **How:** [three.js](https://threejs.org), with no model or texture files. `tv3dEngine.js` builds the cabinet, knobs, antenna and legs from code and paints the wood grain on a canvas. The picture is the project's clip on a curved tube, drawn by a small shader that adds scanlines and colour fringing.
+- **Light:** three.js (~156 KB gzipped) is fetched only when you scroll near the section, and the set is drawn only while it is on screen. If it cannot load, or there is no WebGL, the plain clip is shown. With `prefers-reduced-motion` the clip starts paused and channels change without snow.
+
 ## 🌌 Skill map
 
 The Skills section opens with a 3D map: skills on a ring, projects on a smaller ring inside. It condenses out of noise like a diffusion model, then works like a RAG lookup: pick a skill and beams travel to the projects that used it.
@@ -131,6 +139,9 @@ src/
     ├── skillMapEngine.js ← finds which project used which skill, draws the 3D map
     ├── BeadShow.jsx   ← hero photo that turns into beads: when it plays, button, clicks
     ├── beadEngine.js  ← the WebGL side: goat and football shapes, shaders, timing
+    ├── Tv3d.jsx       ← the television: loads the engine late, falls back to the plain clip
+    ├── tv3dEngine.js  ← the three.js side: cabinet, screen shader, knobs, dragging
+    ├── tvParts.js     ← its channels (from data.js), the clip player and the wood grain
     ├── Goat.jsx       ← bead goat: walking, jumping and dragging on the page's text
     ├── goatSprite.js  ← goat frames (run cycle, jump, graze) drawn from simple shapes
     └── ui.jsx         ← shared bits (reveal-on-scroll, buttons, tags)
