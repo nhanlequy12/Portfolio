@@ -4,7 +4,7 @@ import { playBeadShow } from "./beadEngine";
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Wraps the hero picture. Plays once after the page settles, then again on a click on the picture or the button. */
+/* Wraps the hero picture. Plays only when the visitor clicks the picture or the button. */
 export default function BeadShow({ children }) {
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -26,18 +26,10 @@ export default function BeadShow({ children }) {
     setAvailable(!!showRef.current);
   };
 
-  useEffect(() => {
-    if (reduceMotion()) return;
-    const img = stageRef.current.querySelector("img");
-    // let the headline land first, and leave visitors alone who already scrolled on
-    const timer = setTimeout(() => {
-      if (!showRef.current && img.complete && img.naturalWidth && img.getBoundingClientRect().top > 0) play(null);
-    }, 2600);
-    return () => {
-      clearTimeout(timer);
-      showRef.current?.kill();
-      showRef.current = null;
-    };
+  // the show only ever starts from a visitor's click; just tidy up if the hero unmounts mid-show
+  useEffect(() => () => {
+    showRef.current?.kill();
+    showRef.current = null;
   }, []);
 
   // one handler for the picture and the button inside it; a keyboard press has no position

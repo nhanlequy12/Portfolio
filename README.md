@@ -97,11 +97,11 @@ I was born in the Year of the Goat, so a bead goat (same beads, same outline as 
 
 ## ✨ Bead show
 
-A few seconds after the page opens, the hero photo turns into about 11,000 beads. They swirl through 3D, land as a galloping goat in the number 10 shirt with a football at its feet, then fly back into the photo.
+Click the hero photo and it turns into about 11,000 beads. They swirl through 3D, land as a galloping goat in the number 10 shirt with a football at its feet, then fly back into the photo.
 
-- **Play with it:** click the photo or "Play with beads" to run it again, click the goat to blow it apart, press "Back to the photo" to end early.
+- **Play with it:** click the photo or "Play with beads" to start it, click the goat to blow it apart, press "Back to the photo" to end early.
 - **How:** plain WebGL, no library (`beadEngine.js`). The solid goat is blown up from the flat sprite in `goatSprite.js`. The two shapes are built once; the vertex shader then moves every bead, so a frame is a single draw call.
-- **Polite:** it stops when you scroll away, does not start if you already scrolled on, and never runs with `prefers-reduced-motion` or without WebGL. The plain photo stays in those cases.
+- **Polite:** it never starts on its own, stops when you scroll away, and never runs with `prefers-reduced-motion` or without WebGL. The plain photo stays in those cases.
 
 ## 📺 Television
 
