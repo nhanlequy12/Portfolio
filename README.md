@@ -36,7 +36,7 @@ The whole site is plain **React 19 + Vite** with hand-written CSS. No UI kit, no
 | **Products** | Five personal projects with short clips: [CCNA Bits](https://nhanlequy12.github.io/CCNA_Web/), [Nihao Study](https://nhanlequy12.github.io/NihaoStudy/), [Mèo Xu](https://github.com/nhanlequy12/meowmeow), [Agent Office](https://github.com/nhanlequy12/AgeCo) and Kính Dịch |
 | **Skills** | Grouped grid: languages, AI agents, AI/ML, Microsoft ecosystem, web & apps, databases, backend & MLOps, tools |
 | **Contact** | Email, LinkedIn, GitHub, Facebook |
-| **Rate this site** | Floating button with 1–5 stars. Votes are anonymous public counters on [Abacus](https://github.com/JasonLovesDoggo/abacus), one per browser |
+| **Rate this site** | Floating star button. Only 5 stars are accepted; anything lower gets a joke. It shows how many people gave 5 stars. Votes are a public counter on [Abacus](https://github.com/JasonLovesDoggo/abacus), one per device and network (a hash of the IP address, screen size, CPU cores and platform, so a private window does not count twice) |
 
 ## 🎨 Design
 
@@ -81,10 +81,10 @@ A small bead-art ("hạt cườm", like perler beads) version of me lives in the
 
 ## 🐐 Bead goat
 
-I was born in the Year of the Goat, so a bead goat (same beads, same outline as the buddy) runs around on the page's text.
+I was born in the Year of the Goat, so a bead goat (same beads, same outline as the buddy) runs around on the page's text, wearing the Argentina number 10 shirt. GOAT, after all.
 
 <p align="center">
-  <img src="docs/bead-goat.png" width="760" alt="Bead-art goat in four poses: standing, running, jumping and grazing" />
+  <img src="docs/bead-goat.png" width="760" alt="Bead-art goat in an Argentina number 10 shirt, in four poses: standing, running, jumping and grazing" />
   <br/>
   <sub>Standing · running · jumping · grazing</sub>
 </p>

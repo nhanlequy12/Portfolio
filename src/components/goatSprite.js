@@ -2,6 +2,7 @@
  * Bead-style goat (the Year of the Goat, Nhân's zodiac sign), facing right. It is built from simple shapes on a small
  * grid (body and head ellipses, neck, horns, beard, legs) so each frame only changes a few parameters: leg angles for
  * the run cycle, a tuck for the jump, the head lowered to the grass for grazing. Outline and beads match the buddy.
+ * It wears the Argentina number 10 shirt (GOAT, after all).
  */
 import { outline } from "./beadSprite";
 
@@ -10,6 +11,8 @@ export const GOAT_H = 20;
 export const GOAT_FRAMES = ["stand", "run0", "run1", "run2", "jump", "eat0", "eat1"];
 
 const BODY = "#f8f2e8", SHADE = "#e4d7c4", HORN = "#9c7046", DARK = "#3b302c", PINK = "#f2a3a0", HOOF = "#5a4636";
+const SKY = "#75b8e6", SKY_DARK = "#5a9fd0", WHITE = "#ffffff", WHITE_DARK = "#dfe6ee", NAVY = "#1c2c56";
+const TEN = [".#.###", "##.#.#", ".#.#.#", ".#.#.#", ".#.###"];
 const GRASS = "#8dbb63", GRASS_DARK = "#6f9c4c";
 
 // legs as [hip x, foot shift, length]; back pair first. The hip row sits under the body.
@@ -24,8 +27,8 @@ const POSES = {
   eat1: { lift: 0, legs: STAND, graze: 1 },
 };
 
-/* Returns GOAT_W*GOAT_H colors (null = empty) for one frame. */
-export function buildGoat(frame) {
+/* Returns GOAT_W*GOAT_H colors (null = empty) for one frame. Facing left mirrors all but the number, so it never reads "01". */
+export function buildGoat(frame, facingLeft = false) {
   const { lift, legs, graze } = POSES[frame];
   const g = new Array(GOAT_W * GOAT_H).fill(null);
   const put = (x, y, c) => {
@@ -65,6 +68,16 @@ export function buildGoat(frame) {
   // neck: a thick stroke from the shoulders to the head
   for (let t = 0; t <= 1; t += 0.1) ellipse(15.6 + (hx - 15.6) * t, 8.6 + lift + (hy - 8.6 - lift) * t, 1.7, 1.7, BODY);
 
+  // the shirt: sky and white stripes over the back and chest, darker on the belly, and the number
+  for (let y = 0; y < GOAT_H; y++) for (let x = 5; x < 15; x++) {
+    if (((x + 0.5 - 10.5) / 7.2) ** 2 + ((y + 0.5 - 10.5 - lift) / 3.4) ** 2 > 1) continue;
+    const belly = y + 0.5 > 13 + lift;
+    put(x, y, (x - 5) % 4 < 2 ? (belly ? SKY_DARK : SKY) : belly ? WHITE_DARK : WHITE);
+  }
+  TEN.forEach((row, r) => [...row].forEach((ch, c) => {
+    if (ch === "#") put(7 + (facingLeft ? 5 - c : c), 8 + lift + r, NAVY);
+  }));
+
   // head, muzzle, eye, cheek, droopy ear, curled horns, beard
   ellipse(hx, hy, 3, 2.3, BODY);
   ellipse(hx + 2.4, hy + 1, 1.5, 1.2, BODY);
@@ -87,5 +100,6 @@ export function buildGoat(frame) {
       [23, 18, GRASS], [24, 18, GRASS], [25, 18, GRASS_DARK]]) put(x, y, c);
   }
 
+  if (facingLeft) for (let y = 0; y < GOAT_H; y++) g.splice(y * GOAT_W, GOAT_W, ...g.slice(y * GOAT_W, (y + 1) * GOAT_W).reverse());
   return outline(g, GOAT_W, GOAT_H);
 }

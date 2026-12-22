@@ -24,7 +24,10 @@ function buildFrames() {
   const bead = window.innerWidth < 600 ? 2 : 3; // css px per bead: smaller on phones, where lines are short
   const f = Math.max(bead, Math.round(bead * dpr));
   const out = {};
-  for (const name of GOAT_FRAMES) out[name] = renderGrid(buildGoat(name), GOAT_W, f);
+  for (const name of GOAT_FRAMES) {
+    out[name] = renderGrid(buildGoat(name), GOAT_W, f);
+    out[`${name}-left`] = renderGrid(buildGoat(name, true), GOAT_W, f);
+  }
   return { out, cssW: out.stand.width / dpr, cssH: out.stand.height / dpr, step: bead * 3.4 };
 }
 
@@ -92,18 +95,20 @@ export default function Goat() {
     const root = rootRef.current, body = bodyRef.current, cv = canvasRef.current, g = cv.getContext("2d");
     const gw = frames.cssW, gh = frames.cssH, still = reduceMotion();
     let x = -gw, y = window.scrollY + window.innerHeight * 0.7, dir = 1, plat = null;
-    let shown = "", timer = 0, raf = 0, idle = 0, zoneRaf = 0, flying = false, arrived = false, drag = null;
+    let pose = "stand", shown = "", timer = 0, raf = 0, idle = 0, zoneRaf = 0, flying = false, arrived = false, drag = null;
 
     const draw = (name) => {
-      if (name === shown) return;
-      shown = name;
+      pose = name;
+      const key = dir > 0 ? name : `${name}-left`;
+      if (key === shown) return;
+      shown = key;
       g.clearRect(0, 0, cv.width, cv.height);
-      g.drawImage(frames.out[name], 0, 0);
+      g.drawImage(frames.out[key], 0, 0);
     };
     // (x, y) is the goat's feet: the middle of its bottom edge
     const place = () => {
       root.style.transform = `translate3d(${(x - gw / 2).toFixed(1)}px, ${(y - gh).toFixed(1)}px, 0)`;
-      root.dataset.dir = dir > 0 ? "right" : "left";
+      draw(pose); // the direction may have changed
     };
     const stop = () => {
       clearTimeout(timer);
@@ -259,17 +264,13 @@ export default function Goat() {
       api.current.dragged = false;
       if (still || (e.pointerType === "mouse" && e.button !== 0)) return;
       drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
+      body.setPointerCapture(e.pointerId); // from the first press, or a fast flick outruns the goat before it is held
     };
     const onMove = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       if (!drag.moved) {
         if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return; // a small wobble is still a click
         drag.moved = true;
-        try {
-          body.setPointerCapture(e.pointerId); // keep getting moves when the pointer outruns the goat
-        } catch {
-          /* the pointer was already released */
-        }
         stop();
         flying = true; // nothing else moves the goat while it is held
         plat = null;
@@ -382,7 +383,7 @@ export default function Goat() {
   useEffect(() => () => clearTimeout(baaTimer.current), []);
 
   return (
-    <div ref={rootRef} className="goat" data-dir="right">
+    <div ref={rootRef} className="goat">
       <span ref={hopRef} className="goat__hop">
         <span className={`goat__baa ${baa ? "is-on" : ""}`.trim()} aria-live="polite">
           {baa ? "Baa!" : ""}
