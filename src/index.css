@@ -718,7 +718,7 @@ h1, h2, h3 {
 .buddy__restore img { width: 21px; image-rendering: pixelated; }
 .buddy[data-state="tucked"] .buddy__restore { pointer-events: auto; opacity: 1; transform: none; }
 .buddy__restore:active { transform: translateY(2px); }
-@media (max-width: 600px) { .buddy__bubble { font-size: 0.82rem; } }
+@media (max-width: 600px) { .buddy__bubble { font-size: 0.82rem; margin-bottom: 22px; max-width: min(240px, calc(100vw - 106px)); } } /* the buddy is half size here */
 
 /* ───────────────────────────── hover: precise pointers only ───────────────────────────── */
 /* Touch fakes :hover and leaves it stuck after a tap, so every hover style lives here. */

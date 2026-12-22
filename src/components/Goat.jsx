@@ -15,7 +15,7 @@ const RUN = ["run0", "run1", "run2", "run1"];
 const PLATFORMS = "h1, h2, h3, p, .tag, .btn, .journey__title, .journey__date, .xp__role";
 const BOXY = ".tag, .btn"; // stand on the pill, not on the text inside it
 const NAV_H = 72;
-const BUDDY_ROOM = 170; // the buddy owns the bottom-right corner
+const buddyRoom = () => (window.innerWidth <= 600 ? [90, 130] : [170, 230]); // the bottom-right corner is the buddy's: width, height
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rand = (a, b) => a + Math.random() * (b - a);
 
@@ -33,7 +33,7 @@ function buildFrames() {
 
 /* Visible lines of text (and pills) in page coordinates, each {left, right, top}, plus the footer top as ground. */
 function findPlatforms(minW) {
-  const vh = window.innerHeight, vw = window.innerWidth, sy = window.scrollY, out = [];
+  const vh = window.innerHeight, vw = window.innerWidth, sy = window.scrollY, [roomW, roomH] = buddyRoom(), out = [];
   // text that is still sliding or fading in would be measured in the wrong place: skip it until it settles
   const moving = document.getAnimations()
     .filter((a) => a.playState === "running" && a.effect?.getTiming().iterations !== Infinity)
@@ -41,7 +41,7 @@ function findPlatforms(minW) {
     .filter((t) => t && !t.closest(".goat"));
   const add = (left, right, top, extra) => {
     if (top < NAV_H + 30 || top > vh - 8) return;
-    if (top > vh - 230) right = Math.min(right, vw - BUDDY_ROOM);
+    if (top > vh - roomH) right = Math.min(right, vw - roomW);
     left = Math.max(left, 4);
     right = Math.min(right, vw - 4);
     if (right - left >= minW) out.push({ left, right, top: top + sy, ...extra });
@@ -78,7 +78,7 @@ function findPlatforms(minW) {
     if (first) add(first.left, first.right, first.top + first.h * 0.22);
   }
   const footer = document.querySelector(".footer");
-  if (footer) add(0, vw, footer.getBoundingClientRect().top, { footer: true });
+  if (footer) add(0, vw - roomW, footer.getBoundingClientRect().top, { footer: true }); // the buddy stands here too
   return out;
 }
 

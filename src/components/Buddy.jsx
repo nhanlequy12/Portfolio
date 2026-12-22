@@ -45,10 +45,12 @@ const saveTucked = (v) => {
   }
 };
 
-// sprite frames are drawn once, on first render; a bead is 2 css px (the 64-bead sprite is 128 px wide)
+// sprite frames are drawn once, on first render; a bead is 2 css px (the 64-bead sprite is 128 px wide),
+// or 1 on phones, where the full size covers the headline
 function buildFrames() {
   const dpr = window.devicePixelRatio || 1;
-  const f = Math.max(2, Math.round(2 * dpr));
+  const bead = window.innerWidth <= 600 ? 1 : 2;
+  const f = Math.max(bead, Math.round(bead * dpr));
   const out = {};
   for (const name of FRAMES) out[name] = renderGrid(buildGrid(name), W, f);
   return { out, cssW: out.idle.width / dpr, cssH: out.idle.height / dpr, heart: renderGrid(HEART, HEART_W, f).toDataURL() };

@@ -77,7 +77,7 @@ A small bead-art ("hạt cườm", like perler beads) version of me lives in the
   - click it to cycle poses (wink, smile, holding a heart) with a burst of bead hearts;
   - hover or tap opens a speech bubble with "Back to top" and "Say hi";
   - **×** tucks it away, remembered in `localStorage`, and a small heart tab brings it back.
-- **Light:** frames are rendered once at 2 CSS px per bead (sharp on high-DPI screens), the idle loop is a few `setTimeout` steps, and with `prefers-reduced-motion` it stays still.
+- **Light:** frames are rendered once at 2 CSS px per bead, 1 on phones (sharp on high-DPI screens), the idle loop is a few `setTimeout` steps, and with `prefers-reduced-motion` it stays still.
 
 ## 🐐 Bead goat
 
