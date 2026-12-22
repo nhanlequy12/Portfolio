@@ -25,7 +25,7 @@ export default function SkillMap() {
   return (
     <div className="smap theme-dark">
       <canvas ref={canvasRef} className="smap__canvas" aria-hidden="true" />
-      <p className="smap__hint">Pick a skill to see where I used it. Drag to turn the map.</p>
+      <p className="smap__hint">Each dot is a skill. Pick one to see where I used it.</p>
       {!still && (
         <button type="button" className="smap__toggle" onClick={toggle} aria-label={playing ? "Pause the skill tour" : "Play the skill tour"}>
           {playing ? <PauseIcon /> : <PlayIcon />}

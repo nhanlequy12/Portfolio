@@ -106,10 +106,10 @@ A few seconds after the page opens, the hero photo turns into about 11,000 beads
 
 ## 🌌 Skill map
 
-The Skills section opens with a 3D map of every skill and project. It condenses out of noise like a diffusion model, then works like a RAG lookup: pick a skill and beams travel to the projects that used it.
+The Skills section opens with a 3D map: skills on a ring, projects on a smaller ring inside. It condenses out of noise like a diffusion model, then works like a RAG lookup: pick a skill and beams travel to the projects that used it.
 
 - **Links come from the content:** `skillMapEngine.js` looks for each skill in the project texts in `data.js`. Edit a project there and the map follows; a skill no project mentions is shown as part of its group.
-- **Controls:** click or tap a point, drag to turn the map, pause the tour with the button. A vertical swipe still scrolls the page.
+- **Controls:** hover a dot for its name, click or tap to look it up, drag to turn the map, pause the tour with the button. A vertical swipe still scrolls the page.
 - **Light:** a 2D canvas, no library, drawn only while it is on screen. With `prefers-reduced-motion` it is a still picture that redraws only on a click or drag.
 
 ## 🗂️ Project structure

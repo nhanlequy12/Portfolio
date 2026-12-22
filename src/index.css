@@ -550,7 +550,7 @@ h1, h2, h3 {
 }
 .skill__group { display: block; font-family: var(--font-display); font-size: 1.2rem; color: var(--fg-strong); margin-bottom: 0.9rem; }
 /* the skill map: a dark panel in both themes, drawn by skillMapEngine.js */
-.smap { position: relative; overflow: hidden; height: clamp(440px, 52vw, 580px); margin-bottom: 1.1rem; border-radius: var(--radius); border: 1px solid var(--line); background: radial-gradient(60% 70% at 50% 47%, #3a261d, var(--ink) 80%); color: var(--fg); }
+.smap { position: relative; overflow: hidden; height: clamp(440px, 52vw, 580px); margin-bottom: 1.1rem; border-radius: var(--radius); border: 1px solid var(--line); background: radial-gradient(60% 70% at 50% 47%, #2a201b, var(--ink) 80%); color: var(--fg); }
 .smap__canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } /* a vertical swipe still scrolls the page */
 .smap__canvas:active { cursor: grabbing; }
 .smap__hint { position: absolute; left: 1.4rem; top: 1.3rem; right: 5rem; font-size: 0.88rem; color: var(--muted); pointer-events: none; }
