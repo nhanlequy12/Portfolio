@@ -65,6 +65,7 @@ export const PROJECTS = [
     id: "teams-agent",
     featured: true,
     title: "Internal AI Executive Assistant on Microsoft Teams",
+    short: "Teams AI Assistant", // label on the skill map
     kind: "Internal company project",
     period: "10/2026 – Present",
     summary:
@@ -84,6 +85,7 @@ export const PROJECTS = [
   {
     id: "tryon",
     title: "Automated Virtual Try-On with Diffusion Models",
+    short: "Virtual Try-On",
     kind: "Course project",
     period: "05/2026 – 06/2026",
     summary:
@@ -105,6 +107,7 @@ export const PROJECTS = [
   {
     id: "rag-quiz",
     title: "AI-Driven RAG & Automated Quiz Generation Platform",
+    short: "RAG & Quiz Platform",
     kind: "Personal project",
     period: "04/2026 – 06/2026",
     summary:
@@ -121,6 +124,7 @@ export const PROJECTS = [
   {
     id: "anomaly",
     title: "Network Anomaly Detection (MLOps)",
+    short: "Anomaly Detection",
     kind: "Course project",
     period: "03/2026 – 04/2026",
     summary:

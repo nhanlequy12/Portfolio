@@ -1,4 +1,5 @@
 import { Reveal, SectionHeader, Tag } from "./ui";
+import SkillMap from "./SkillMap";
 import { SKILLS, CERTIFICATIONS } from "../data";
 
 const AwardIcon = () => (
@@ -19,6 +20,7 @@ export default function Skills() {
             </>
           }
         />
+        <SkillMap />
         <div className="skills">
           {SKILLS.map((g, i) => (
             <Reveal

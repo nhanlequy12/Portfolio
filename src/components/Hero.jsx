@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import BeadShow from "./BeadShow";
 import { Button, ArrowIcon, GithubIcon } from "./ui";
 import { PROFILE } from "../data";
 import avatar from "../assets/avatar.jpg";
@@ -44,29 +45,31 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__visual" aria-hidden="true">
-          <div className="portrait__frame" />
-          <div className="portrait">
-            <img src={avatar} alt="" width="1280" height="853" fetchPriority="high" decoding="async" />
-          </div>
+        <BeadShow>
+          <div className="hero__visual" aria-hidden="true">
+            <div className="portrait__frame" />
+            <div className="portrait">
+              <img src={avatar} alt="" width="1280" height="853" fetchPriority="high" decoding="async" />
+            </div>
 
-          <div className="badge">
-            <svg viewBox="0 0 100 100">
-              <defs>
-                <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-              </defs>
-              <text>
-                {/* spread to exactly one lap (2π·38) so the last "·" keeps its gap before "OPEN" at the seam */}
-                <textPath href="#badge-circle" textLength={2 * Math.PI * 38} lengthAdjust="spacing">{BADGE_TEXT}</textPath>
-              </text>
-            </svg>
-            <span className="badge__center">N.</span>
-          </div>
+            <div className="badge">
+              <svg viewBox="0 0 100 100">
+                <defs>
+                  <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+                </defs>
+                <text>
+                  {/* spread to exactly one lap (2π·38) so the last "·" keeps its gap before "OPEN" at the seam */}
+                  <textPath href="#badge-circle" textLength={2 * Math.PI * 38} lengthAdjust="spacing">{BADGE_TEXT}</textPath>
+                </text>
+              </svg>
+              <span className="badge__center">N.</span>
+            </div>
 
-          <span className="sticker sticker--1">Diffusion models</span>
-          <span className="sticker sticker--2">RAG · LLM agents</span>
-          <span className="sticker sticker--3">MLOps</span>
-        </div>
+            <span className="sticker sticker--1">Diffusion models</span>
+            <span className="sticker sticker--2">RAG · LLM agents</span>
+            <span className="sticker sticker--3">MLOps</span>
+          </div>
+        </BeadShow>
       </div>
     </section>
   );

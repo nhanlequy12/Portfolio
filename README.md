@@ -96,6 +96,22 @@ I was born in the Year of the Goat, so a bead goat (same beads, same outline as 
 - **End of the page:** it hops onto the footer next to the buddy, who introduces it. Click it for a "Baa!".
 - **Light:** the frames are drawn in code (`goatSprite.js`) and rendered once at 3 CSS px per bead (2 on phones). It sits in page coordinates, so standing still costs nothing while you scroll; one `requestAnimationFrame` loop runs only while it walks, jumps or falls. With `prefers-reduced-motion` it sits still at the end of the hero title.
 
+## ✨ Bead show
+
+A few seconds after the page opens, the hero photo turns into about 11,000 beads. They swirl through 3D, land as a galloping goat in the number 10 shirt with a football at its feet, then fly back into the photo.
+
+- **Play with it:** click the photo or "Play with beads" to run it again, click the goat to blow it apart, press "Back to the photo" to end early.
+- **How:** plain WebGL, no library (`beadEngine.js`). The solid goat is blown up from the flat sprite in `goatSprite.js`. The two shapes are built once; the vertex shader then moves every bead, so a frame is a single draw call.
+- **Polite:** it stops when you scroll away, does not start if you already scrolled on, and never runs with `prefers-reduced-motion` or without WebGL. The plain photo stays in those cases.
+
+## 🌌 Skill map
+
+The Skills section opens with a 3D map of every skill and project. It condenses out of noise like a diffusion model, then works like a RAG lookup: pick a skill and beams travel to the projects that used it.
+
+- **Links come from the content:** `skillMapEngine.js` looks for each skill in the project texts in `data.js`. Edit a project there and the map follows; a skill no project mentions is shown as part of its group.
+- **Controls:** click or tap a point, drag to turn the map, pause the tour with the button. A vertical swipe still scrolls the page.
+- **Light:** a 2D canvas, no library, drawn only while it is on screen. With `prefers-reduced-motion` it is a still picture that redraws only on a click or drag.
+
 ## 🗂️ Project structure
 
 ```text
@@ -111,6 +127,10 @@ src/
     ├── Rating.jsx     ← "Rate this site" button and star panel
     ├── Buddy.jsx      ← bead buddy: scroll / click behaviour, speech bubble
     ├── beadSprite.js  ← bead grid, poses and the canvas bead renderer
+    ├── SkillMap.jsx   ← panel around the skill map: result text, pause button
+    ├── skillMapEngine.js ← finds which project used which skill, draws the 3D map
+    ├── BeadShow.jsx   ← hero photo that turns into beads: when it plays, button, clicks
+    ├── beadEngine.js  ← the WebGL side: goat and football shapes, shaders, timing
     ├── Goat.jsx       ← bead goat: walking, jumping and dragging on the page's text
     ├── goatSprite.js  ← goat frames (run cycle, jump, graze) drawn from simple shapes
     └── ui.jsx         ← shared bits (reveal-on-scroll, buttons, tags)

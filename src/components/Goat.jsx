@@ -47,7 +47,7 @@ function findPlatforms(minW) {
     if (right - left >= minW) out.push({ left, right, top: top + sy, ...extra });
   };
   for (const el of document.querySelectorAll(PLATFORMS)) {
-    if (el.closest(".nav, .buddy, .goat, .skip-link") || moving.some((t) => t.contains(el))) continue;
+    if (el.closest(".nav, .buddy, .goat, .skip-link, .smap") || moving.some((t) => t.contains(el))) continue;
     const box = el.getBoundingClientRect();
     if (box.bottom < 0 || box.top > vh || !box.width) continue;
     if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;

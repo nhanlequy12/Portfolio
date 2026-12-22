@@ -7,7 +7,7 @@
  */
 export const W = 64;
 export const H = 82;
-const OUTLINE = "#4e3026";
+export const OUTLINE = "#4e3026";
 
 // a = hair / black tee, i = hair shine, b c d = jacket shadow / base / light, h = skin, g = skin shade, m = ear shade
 const PAL = {

@@ -348,9 +348,25 @@ h1, h2, h3 {
 .sticker--3 { right: 0; bottom: 6%; animation-delay: 1050ms, -4.6s; }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
+/* the bead show: the picture, the canvas over the whole hero, and the button under the picture */
+.hero__stage { display: grid; }
+.hero__stage > .hero__visual, .hero__play { grid-area: 1 / 1; }
+.hero__stage[data-playable] .hero__visual { cursor: pointer; }
+.hero__visual { transition: opacity 250ms var(--ease); }
+.hero__visual.is-beads { opacity: 0; }
+.hero__beads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.hero__play {
+  z-index: 3; place-self: end center; translate: 0 calc(100% + 14px); min-height: 44px; padding: 0.5rem 1.1rem;
+  display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--fg-strong); box-shadow: var(--shadow);
+  font: 500 0.88rem var(--font-body); animation: fade 900ms 1100ms var(--ease-out-expo) both;
+}
+.hero__play svg { width: 16px; height: 16px; color: var(--accent-text); }
+
 @media (max-width: 900px) {
   .hero__grid { grid-template-columns: 1fr; }
-  .hero__visual { order: -1; min-height: 360px; }
+  .hero__stage { order: -1; margin-bottom: 3rem; }
+  .hero__visual { min-height: 360px; }
   .portrait, .portrait__frame { width: min(280px, 70%); }
   .badge { width: 104px; height: 104px; right: 6%; }
   .badge__center { font-size: 1.5rem; }
@@ -533,6 +549,16 @@ h1, h2, h3 {
     opacity 600ms var(--ease-out-expo) var(--d, 0ms), transform 700ms var(--ease-out-expo) var(--d, 0ms);
 }
 .skill__group { display: block; font-family: var(--font-display); font-size: 1.2rem; color: var(--fg-strong); margin-bottom: 0.9rem; }
+/* the skill map: a dark panel in both themes, drawn by skillMapEngine.js */
+.smap { position: relative; overflow: hidden; height: clamp(440px, 52vw, 580px); margin-bottom: 1.1rem; border-radius: var(--radius); border: 1px solid var(--line); background: radial-gradient(60% 70% at 50% 47%, #3a261d, var(--ink) 80%); color: var(--fg); }
+.smap__canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } /* a vertical swipe still scrolls the page */
+.smap__canvas:active { cursor: grabbing; }
+.smap__hint { position: absolute; left: 1.4rem; top: 1.3rem; right: 5rem; font-size: 0.88rem; color: var(--muted); pointer-events: none; }
+.smap__toggle { position: absolute; right: 0.9rem; top: 0.8rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card); color: var(--fg-strong); cursor: pointer; }
+.smap__toggle svg { width: 18px; height: 18px; }
+.smap__result { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.2rem; display: grid; gap: 0.15rem; pointer-events: none; text-shadow: 0 0 6px var(--ink), 0 0 6px var(--ink), 0 0 12px var(--ink); }
+.smap__query { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; color: var(--fg-strong); animation: rise 500ms var(--ease-out-expo) both; }
+.smap__match { font-size: 0.92rem; color: var(--accent-text); }
 @media (max-width: 900px) { .skills { grid-template-columns: 1fr 1fr; } .skill { grid-column: span 1 !important; } }
 @media (max-width: 600px) { .skills { grid-template-columns: 1fr; } }
 
